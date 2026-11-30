@@ -26,3 +26,7 @@
 - **Help received:** Discussing the normalization and denormalization tasks with the group helped me understand the different design choices and their trade-offs.
 - **Help given:** We supported the new members as they joined the pod and helped each other understand the module tasks.
 - **Contributions:** I worked on creating the flat dataset, organizing the data into related tables, and comparing the normalized and denormalized approaches.
+### AI Verification and Self-Assessment Prompts
+
+- [STUDENT INPUT REQUIRED: Which AI-generated suggestion, if any, did you verify against your Module 5 schema, dependency analysis, query results, or benchmark? Describe the check and outcome.]
+- [STUDENT INPUT REQUIRED: Assess your progress against Module 5's goals for functional dependencies, 1NF–3NF, anomalies, and workload trade-offs. Use evidence from your own work.]

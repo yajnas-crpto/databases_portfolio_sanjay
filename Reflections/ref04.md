@@ -33,3 +33,7 @@
 - **Help received:** Working through the tasks with my teammates helped me understand the integrity rules and debug issues, especially when testing foreign-key enforcement.
 - **Help given:** I helped Sebastian identify and fix the foreign-key setting issue in his new connection.
 - **Contributions:** I completed the individual edge database tasks, tested constraints and triggers, and worked through the Python `UPSERT` and read-only access examples.
+### AI Verification and Self-Assessment Prompts
+
+- [STUDENT INPUT REQUIRED: Which AI-generated suggestion, if any, did you verify against your own Module 4 SQL output or code? State what you checked and what you found.]
+- [STUDENT INPUT REQUIRED: Assess your progress against Module 4's goals for constraints, idempotent ingestion, triggers, and access control. Use evidence from your work.]
