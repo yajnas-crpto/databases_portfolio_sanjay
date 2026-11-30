@@ -1,0 +1,16 @@
+{
+  "source_database": "D:\\OneDrive\\Documents\\GitHub\\databases_portfolio_sanjay\\Module05\\normalize.db",
+  "source_rows": 200000,
+  "source_sum_part_price": 2100000.0,
+  "history_rows": 2000000,
+  "history_sum_part_price": 21000000.0,
+  "history_min_done_on": "2026-01-01",
+  "history_max_done_on": "2028-06-27",
+  "history_distinct_dates": 900,
+  "history_integrity_check": "ok",
+  "quarters": 10,
+  "days_per_quarter": 91,
+  "csv_rows_excluding_header": 200000,
+  "csv_bytes": 10805002,
+  "history_database_bytes": 112685056
+}

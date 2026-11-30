@@ -1,0 +1,24 @@
+SQLite version: 3.53.1
+Database: Module06a/history.db
+Connection: read-only (mode=ro)
+
+## Dashboard aggregation
+SQL:
+SELECT machine_id, site, technician, SUM(part_price) AS cost
+FROM report_history
+WHERE done_on >= '2026-01-01'
+GROUP BY machine_id, site, technician
+Plan:
+6 | 0 | 216 | SCAN report_history
+10 | 0 | 0 | USE TEMP B-TREE FOR GROUP BY
+
+## Monthly aggregation
+SQL:
+SELECT strftime('%Y-%m', done_on) AS month, machine_id,
+       COUNT(*) AS job_parts, SUM(part_price) AS cost
+FROM report_history
+GROUP BY month, machine_id
+ORDER BY month, machine_id
+Plan:
+7 | 0 | 216 | SCAN report_history
+9 | 0 | 0 | USE TEMP B-TREE FOR GROUP BY

@@ -1,0 +1,65 @@
+{
+  "environment": {
+    "python": "3.14.8",
+    "sqlite": "3.53.1",
+    "duckdb": "1.5.6",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"
+  },
+  "plans": {
+    "dashboard": {
+      "query": "same SQL template and filter as race.py",
+      "operator_lines": [
+        "EXPLAIN ANALYZE  SELECT machine_id, site, technician, SUM(part_price) AS cost FROM read_parquet('D:\\OneDrive\\Documents\\GitHub\\databases_portfolio_sanjay\\Module06a\\report_history.parquet') WHERE done_on >= DATE '2026-01-01' GROUP BY machine_id, site, technician",
+        "\u2502       HASH_GROUP_BY       \u2502",
+        "\u2502         PROJECTION        \u2502",
+        "\u2502         TABLE_SCAN        \u2502",
+        "\u2502        READ_PARQUET       \u2502",
+        "\u2502        Projections:       \u2502"
+      ],
+      "reported_row_counts": [
+        "0",
+        "350",
+        "2,000,000",
+        "2,000,000"
+      ],
+      "scan_operator": "TABLE_SCAN / READ_PARQUET",
+      "scan_rows": "2,000,000",
+      "aggregation_operator": "HASH_GROUP_BY",
+      "aggregation_output_rows": "350",
+      "total_time_lines": [
+        "0.0867s             \u2502\u2502"
+      ],
+      "operator_interpretation": "The Parquet scan processes the full input and projects only query columns; HASH_GROUP_BY reduces those rows to the grouped result. DuckDB operator times in the raw plan may overlap under parallel execution and are not additive wall-clock time."
+    },
+    "monthly": {
+      "query": "same SQL template and filter as race.py",
+      "operator_lines": [
+        "EXPLAIN ANALYZE  SELECT strftime(CAST(done_on AS DATE), '%Y-%m') AS month, machine_id,        COUNT(*) AS job_parts, SUM(part_price) AS cost FROM read_parquet('D:\\OneDrive\\Documents\\GitHub\\databases_portfolio_sanjay\\Module06a\\report_history.parquet') GROUP BY month, machine_id ORDER BY month, machine_id",
+        "\u2502          ORDER_BY         \u2502",
+        "\u2502 strftime(CAST(read_parquet\u2502",
+        "\u2502read_parquet.machine_id ASC\u2502",
+        "\u2502       HASH_GROUP_BY       \u2502",
+        "\u2502         PROJECTION        \u2502",
+        "\u2502         TABLE_SCAN        \u2502",
+        "\u2502        READ_PARQUET       \u2502",
+        "\u2502        Projections:       \u2502"
+      ],
+      "reported_row_counts": [
+        "0",
+        "1,500",
+        "1,500",
+        "2,000,000",
+        "2,000,000"
+      ],
+      "scan_operator": "TABLE_SCAN / READ_PARQUET",
+      "scan_rows": "2,000,000",
+      "aggregation_operator": "HASH_GROUP_BY",
+      "aggregation_output_rows": "1,500",
+      "total_time_lines": [
+        "0.0462s             \u2502\u2502"
+      ],
+      "operator_interpretation": "The Parquet scan processes the full input and projects only query columns; HASH_GROUP_BY reduces those rows to the grouped result. DuckDB operator times in the raw plan may overlap under parallel execution and are not additive wall-clock time."
+    }
+  }
+}

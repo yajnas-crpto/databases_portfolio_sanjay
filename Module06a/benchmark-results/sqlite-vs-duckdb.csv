@@ -1,0 +1,5 @@
+query,engine,result_rows,runs,median_ms,min_ms,max_ms,speedup_sqlite_over_duckdb,samples_ms,python,sqlite,duckdb,platform,processor
+dashboard,sqlite,350,7,2343.552,2271.577,2768.871,54.147,"[2768.871, 2323.317, 2428.7, 2271.577, 2465.798, 2285.425, 2343.552]",3.14.8,3.53.1,1.5.6,Windows-11-10.0.22631-SP0,"AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"
+dashboard,duckdb_parquet,350,7,43.281,27.621,49.343,54.147,"[36.055, 27.621, 43.682, 49.343, 43.281, 34.906, 44.946]",3.14.8,3.53.1,1.5.6,Windows-11-10.0.22631-SP0,"AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"
+monthly,sqlite,1500,7,2769.866,2695.72,2816.334,70.235,"[2695.72, 2734.859, 2801.925, 2735.028, 2816.334, 2769.866, 2782.87]",3.14.8,3.53.1,1.5.6,Windows-11-10.0.22631-SP0,"AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"
+monthly,duckdb_parquet,1500,7,39.437,33.588,44.648,70.235,"[42.143, 39.437, 39.66, 33.588, 44.648, 36.707, 35.231]",3.14.8,3.53.1,1.5.6,Windows-11-10.0.22631-SP0,"AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"

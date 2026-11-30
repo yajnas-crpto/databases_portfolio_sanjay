@@ -1,0 +1,82 @@
+{
+  "method": "one warm-up per engine; alternating engine order; fetchall included",
+  "environment": {
+    "python": "3.14.8",
+    "sqlite": "3.53.1",
+    "duckdb": "1.5.6",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"
+  },
+  "history_db_bytes": 112685056,
+  "parquet_bytes": 2323412,
+  "queries": {
+    "dashboard": {
+      "equivalent": true,
+      "result_rows": 350,
+      "runs_per_engine": 7,
+      "sqlite": {
+        "median_ms": 2343.552,
+        "min_ms": 2271.577,
+        "max_ms": 2768.871,
+        "samples_ms": [
+          2768.871,
+          2323.317,
+          2428.7,
+          2271.577,
+          2465.798,
+          2285.425,
+          2343.552
+        ]
+      },
+      "duckdb_parquet": {
+        "median_ms": 43.281,
+        "min_ms": 27.621,
+        "max_ms": 49.343,
+        "samples_ms": [
+          36.055,
+          27.621,
+          43.682,
+          49.343,
+          43.281,
+          34.906,
+          44.946
+        ]
+      },
+      "speedup_sqlite_median_over_duckdb_median": 54.147
+    },
+    "monthly": {
+      "equivalent": true,
+      "result_rows": 1500,
+      "runs_per_engine": 7,
+      "sqlite": {
+        "median_ms": 2769.866,
+        "min_ms": 2695.72,
+        "max_ms": 2816.334,
+        "samples_ms": [
+          2695.72,
+          2734.859,
+          2801.925,
+          2735.028,
+          2816.334,
+          2769.866,
+          2782.87
+        ]
+      },
+      "duckdb_parquet": {
+        "median_ms": 39.437,
+        "min_ms": 33.588,
+        "max_ms": 44.648,
+        "samples_ms": [
+          42.143,
+          39.437,
+          39.66,
+          33.588,
+          44.648,
+          36.707,
+          35.231
+        ]
+      },
+      "speedup_sqlite_median_over_duckdb_median": 70.235
+    }
+  }
+}

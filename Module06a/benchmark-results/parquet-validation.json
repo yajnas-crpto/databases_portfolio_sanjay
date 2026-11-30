@@ -1,0 +1,55 @@
+{
+  "csv_rows": 200000,
+  "historical_rows": 2000000,
+  "sqlite_aggregate": {
+    "rows": 2000000,
+    "sum_part_price": 21000000.0,
+    "min_done_on": "2026-01-01",
+    "max_done_on": "2028-06-27",
+    "distinct_dates": 900
+  },
+  "parquet_aggregate": {
+    "rows": 2000000,
+    "sum_part_price": 21000000.0,
+    "min_done_on": "2026-01-01",
+    "max_done_on": "2028-06-27",
+    "distinct_dates": 900
+  },
+  "row_multiset_fingerprint": {
+    "rows": 2000000,
+    "sha256_sum_mod_2_256": "bde30949bdf053852fe982c6bc61a0b5c61b8b00563d35bd80e8b1796094bbee",
+    "sha256_xor": "d4e0aa68f6f4c829af0d2b29c23cef40dd4d8e7f69b6fa56d319039f95089208"
+  },
+  "dashboard_groups": 350,
+  "monthly_groups": 1500,
+  "snappy_parquet_bytes": 2323412,
+  "zstd_parquet_bytes": 1367276,
+  "sqlite_history_db_bytes": 112685056,
+  "zstd_size_reduction_percent": 41.15,
+  "dashboard_query_timings_snappy": {
+    "median_ms": 24.772,
+    "min_ms": 23.759,
+    "max_ms": 26.628,
+    "samples_ms": [
+      26.628,
+      24.772,
+      25.354,
+      23.759,
+      24.498
+    ]
+  },
+  "dashboard_query_timings_zstd": {
+    "median_ms": 22.928,
+    "min_ms": 22.796,
+    "max_ms": 26.721,
+    "samples_ms": [
+      22.863,
+      26.721,
+      22.928,
+      22.796,
+      24.932
+    ]
+  },
+  "compression_query_runs_each": 5,
+  "data_equivalence": "PASS"
+}
