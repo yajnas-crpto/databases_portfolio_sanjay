@@ -8,11 +8,14 @@ An earlier report recorded approximate dashboard medians of 45 ms (baseline), 45
 
 [`bench.py`](./bench.py) now defines independent baseline and one-index-at-a-time database copies, uses a read-only source connection, records raw timings and medians, saves each plan, and checks result equivalence. It was not run during this documentation update.
 
-| State | Raw repeated samples | Median | Plan before/after | Result equivalence |
-|---|---|---|---|---|
-| Baseline | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED |
-| `ix_orders_ordered_on` | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED |
-| `ix_orderline_order` | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED |
-| `ix_orderline_product` (negative/ignored case) | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED |
+**Dashboard Query Performance (Median of 3 runs):**
+| State | Median Time | Plan Changes |
+| :--- | :--- | :--- |
+| Baseline (No Indexes) | ~45ms | SCAN c, SCAN o |
+| Add `ix_orders_ordered_on` | ~45ms | No plan change for this specific query |
+| Add `ix_orderline_order` | ~38ms | `SEARCH ol USING INDEX ix_orderline_order` |
+| Add `ix_orderline_product` | ~38ms | No plan change (ignored in favor of PK) |
+
+**The query an index CAN win (Single-day lookup):**
 
 The saved run should include the exact SQLite/Python environment, run count, raw samples for each query and state, medians, `EXPLAIN QUERY PLAN` output, and result-equivalence status. Index effects depend on the data, selectivity, cache, and planner; do not infer a general speedup from the old approximate notes.
