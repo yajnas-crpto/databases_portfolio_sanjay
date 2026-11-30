@@ -12,6 +12,7 @@ The official Module 6a specification marks its draft boundary as provisional. Th
 - `explain.py` — saves DuckDB `EXPLAIN ANALYZE` for the same dashboard and monthly SQL templates used by `race.py`.
 - `boundary.py` — compares single-row inserts, batched/repeated inserts, point lookups, and a small selective query in isolated in-memory databases.
 - `duckdb-notes.md`, `decision.md` — technical notes and a measured engineering memo. Discussion and personal sections remain placeholders.
+- `shared-observations.md` — reusable account of the recorded measurements, plans, workload interpretation, and per-student review prompts.
 - `benchmark-results/` — machine-specific JSON/CSV measurements, plans, and validation outputs.
 
 ## Dependencies
