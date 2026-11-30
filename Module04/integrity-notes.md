@@ -1,3 +1,16 @@
+## Task A: Shared unconstrained-versus-constrained investigation
+
+Task A asks the pod to compare what permissive SQLite columns accept with what integrity constraints reject, then explain which database rule accounts for each behavior. The existing notes below record some pod findings, but this file does not preserve a complete, row-by-row Task A transcript or identify all test inputs. Use the template to add only the group's actual evidence; do not present the examples below as fresh tests.
+
+| Test input / operation | Table definition or constraint | Accepted or rejected? | Actual stored `typeof()` / error / output | Group explanation and contributors |
+|---|---|---|---|---|
+| STUDENT INPUT REQUIRED | unconstrained table |  |  |  |
+| STUDENT INPUT REQUIRED | constrained table (`STRICT`, `NOT NULL`, `CHECK`, `UNIQUE`, FK as tested) |  |  |  |
+
+**Actual group summary:** [STUDENT INPUT REQUIRED: identify the group's real surprising result, what each participant contributed, and any unresolved question.]
+
+Keep results in this shared file or link the team's shared artifact here. Individual reflection should separately describe only the student's own participation.
+
 ### Task B
 
 ## Task B: sharing with another pod
