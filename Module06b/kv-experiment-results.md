@@ -15,10 +15,6 @@ The actual current-machine results are saved in [`results/kv-results.csv`](./res
 
 The combined per-run medians were **40.371038 s for shelve** and **3.904583 s for SQLite**. Median temporary storage was **4,083,712 bytes for shelve** and **3,489,792 bytes for SQLite**. The timing asymmetry is real for this setup: shelf reads were faster, SQLite writes were much faster, and the SQLite write loop used one explicit transaction while shelf exposed individual key assignments. Do not generalize these timings: `shelve` uses the Python platform’s dbm backend, and backend implementation, filesystem, cache, Python build, and transaction settings change results. SQLite’s relational query is explicit: it groups sessions by city filter in SQL; a basic shelf lookup API would have to enumerate and parse values in application code.
 
-## Personal choice
-
-[STUDENT INPUT REQUIRED: Which would you ship for the dashboard session workload, and which observed measurement or capability decides it?]
-
 ## Suggested choice for review
 
 For a session workload that mixes writes with cross-session filtering/grouping, SQLite is the stronger suggestion from this experiment: its recorded set median was 0.217630 s versus shelve's 39.703973 s, it supports the demonstrated `GROUP BY filter_city`, and its median storage was smaller in this run. For a workload dominated by exact-key reads with little relational querying, shelve is worth considering: its recorded get median was 0.687842 s versus SQLite's 3.686192 s.
