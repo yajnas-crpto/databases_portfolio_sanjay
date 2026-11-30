@@ -51,6 +51,10 @@ $\sigma_{technician='Beier'}(maint\_job)$
 * **The Index Surprise (Neighboring Pod)**: Leading wildcards (LIKE '%ei%') also force a SCAN because the engine cannot use the B-tree's alphabetical sorting. Also, asking for unindexed columns breaks a "covering" index, forcing the engine to visit the main table.   
 * **Unresolved Question for Discord**: If functions and wildcards break indexes, how do we efficiently optimize case-insensitive searches or partial text matches in SQLite? 
 
+## Evidence consistency note
+
+The saved Task A note says `machine.machine_name` used a primary-key index. That statement does not match the legacy `Module02/setup.sql`, where `machine_name` has no declared key, and the Module 3 `warehouse.db` schema contains no `machine` table. The database/session used for that particular plan is not identified in the saved note. Keep the plan result as a historical pod note, but do not treat it as a verified plan for either documented schema until the actual database and plan transcript are identified.
+
 
 
 
