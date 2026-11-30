@@ -1,4 +1,27 @@
 # Module 1
+
+## Learning goals
+
+- Understand what a database does and why local-first storage can suit an IoT device.
+- Explore SQLite tables and schemas from the command line, run queries, and save query output.
+- Relate telemetry rows, dataset size, and a shop-floor reporting scenario to storage and operating costs.
+- Review generated SQL critically and verify its result and edge cases before relying on it.
+
+## Evidence navigation
+
+- [SQLite shell tour](./shell-tour.txt) and [shell power commands](./shell-power.md)
+- [Telemetry queries](./queries.sql), [saved query result](./result.json), and [Datasette notes](./datasette.md)
+- [LLM-assisted profiling](./llm-profiling.md)
+- [Environment check script](../uv-check.py)
+
+The `uv-check.py` source is present, but no output transcript is saved with Module 1. If version-output evidence is required, paste the actual output and the invocation used below; do not infer package versions from the script itself.
+
+```text
+STUDENT INPUT REQUIRED — actual environment-check output
+Command: [paste actual command]
+Output: [paste actual output, including Python/SQLite and package versions]
+```
+
 ## Task Inspirations
 
 - Inspiration 1

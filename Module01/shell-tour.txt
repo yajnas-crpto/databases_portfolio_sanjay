@@ -1,9 +1,30 @@
-reading
-CREATE TABLE reading(machine TEXT, vib REAL);
-╭─────────┬──────╮
-│ machine │ peak │
-╞═════════╪══════╡
-│ cnc-01  │  1.2 │
-│ cnc-02  │  2.4 │
-╰─────────┴──────╯
+# SQLite shell tour evidence
+
+## Saved example
+
+The saved transcript contains a `reading` table definition, grouped peak-vibration output, and this timing:
+
+```text
 Run Time: real 0.000158 user 0.000000 sys 0.000000
+```
+
+The separate [`tour.sql`](./tour.sql) file is a small SQL dump with schema and three sample rows. It is not a transcript of `.dump` against the telemetry database.
+
+## Evidence still to record
+
+The current transcript does not preserve the required shell session for `.tables`, `.schema`, a timed telemetry query, `.dump`, and a favourite dot-command. If these are required for submission, paste the actual shell commands and output here after running them against the intended database. Do not substitute the small `tour.sql` example for a new `.dump` transcript.
+
+```text
+STUDENT INPUT REQUIRED — actual SQLite shell transcript
+sqlite> .tables
+[paste actual output]
+sqlite> .schema readings
+[paste actual output]
+sqlite> .timer on
+sqlite> [paste the query and its actual output]
+Run Time: real ... user ... sys ...
+sqlite> .dump readings
+[paste or link the actual dump evidence]
+sqlite> [favourite dot-command]
+[paste actual output and one sentence on why it is useful]
+```
