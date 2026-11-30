@@ -44,27 +44,29 @@ erDiagram
     }
 ```
 #### 3. Determine Cardinalities with Counts
-**Proving the m:n (Many-to-Many) relationship between Jobs and Parts:**
+**Sample evidence for the m:n (Many-to-Many) relationship between Jobs and Parts:**
 ```sql
 SELECT job_id, parts_used,
        LENGTH(parts_used) - LENGTH(REPLACE(parts_used, ',', '')) + 1 AS n_parts
 FROM maint_job;
 ```
-Proof: Job 1 returns 2 for n_parts. This proves a single job uses multiple parts. Since a part (like P-1001) also appears in multiple jobs (Job 1 and Job 3), this is mathematically a many-to-many (m:n) relationship.
+The documented sample has two comma-separated parts in Job 1, and P-1001 appears in more than one job. This supports an m:n relationship in the sample. It is not a guarantee about every possible maintenance job in the domain.
 
 Proving the 1:n (One-to-Many) relationship between Machines and Jobs:
 SELECT machine_name, COUNT(*) as job_count 
 FROM maint_job 
 GROUP BY machine_name;
 
-Proof: The output shows cnc-01 has 2 jobs (Job 1 and Job 4). A machine has many jobs, but a specific job record only belongs to one machine.
+The documented sample shows cnc-01 with two jobs (Job 1 and Job 4). This is an observed sample count; the one-machine-per-job rule is a domain/model assumption, not established for all possible data by this count.
 
 #### 4. Modeled vs. Hidden Cardinalities
-1:n (One-to-Many): This is modeled in the schema via the machine_name and technician columns inside the maint_job table, though poorly executed without actual foreign key constraints.
+1:n (One-to-Many): The intended model places a machine reference and technician value on each maintenance job, but the legacy schema declares no foreign keys. The sample's observed counts do not enforce a domain cardinality.
 
 m:n (Many-to-Many): This is hidden inside a single comma-separated text string (parts_used), entirely violating First Normal Form (1NF) by failing to use a proper junction table.
 
-1:1 (One-to-One): This is hidden/absent; there are no explicit one-to-one relationships modeled in this current schema design.
+1:1 (One-to-One): No one-to-one relationship is represented in the legacy schema.
+
+**Conceptual entity versus legacy contract:** Technician is useful as a conceptual ER entity because people perform maintenance jobs. The legacy `maint_job.technician` column is only free text: there is no Technician table, key or foreign key. The corrected contract currently retains technician as text as well; a normalized Technician table would be a separate design change, not something the existing contract already guarantees.
 
 ### Task 2: Integrity Defects
 
@@ -84,8 +86,8 @@ Production Impact: Duplicate part numbers corrupt inventory tracking, potentiall
 
 -- Defect 3: unit_price stored as text — a numeric comparison fails silently
 SELECT part_no, unit_price FROM part WHERE unit_price < '15';   -- 'text ordering', not money!
-Result:P-1001|12.50P-1002|48.00
-Production Impact: Text-based alphabetical ordering causes numeric comparisons to fail silently (e.g., the system thinks '4' is less than '15'), resulting in incorrect financial calculations and faulty invoices.
+Saved result: `P-1001|12.50` and `P-1002|48.00`. This saved output is inconsistent with the documented TEXT values and predicate. SQLite compares these strings lexicographically: `'12.50' < '15'` is true, while `'48.00' < '15'` is false. From the documented setup rows, the expected matching row is P-1001 only; the saved P-1002 row is not supported by the predicate. This is a correction derived from the saved inputs, not a fresh query run.
+Production Impact: Text ordering does not implement numeric price comparison. For example, lexical ordering can disagree with numeric ordering (`'9.90'` sorts after `'15'` as text although 9.90 is numerically less than 15). Store prices as a numeric type and use a numeric parameter.
 
 -- Defect 4: installed dates that are not dates
 SELECT machine_name, installed FROM machine
@@ -97,10 +99,9 @@ Production Impact: Storing non-date strings like 'unknown' in a date field will 
 SELECT j.job_id, p.description
 FROM maint_job j
 JOIN part p ON p.part_no = j.parts_used;   -- the list is not a key
--- Watch what happens: job 2 ('P-1003') and job 3 ('P-1001') match, but job 1
--- ('P-1001,P-1002') silently disappears. A naive join on the list loses every
--- multi-part job — and reports success while doing it. That silence is the defect.
-Result:2|Coolant filter3|Ball bearing 6203
+-- Job 2 matches both duplicate P-1003 rows; job 3 matches P-1001 once.
+-- Job 1's comma-separated value and Job 4's NULL do not match a part_no.
+Saved result: `2|Coolant filter`, `3|Ball bearing 6203`. The setup contains two identical P-1003 rows, so the join implied by the saved schema produces Job 2 twice. The saved output omits that duplicate; this expected row multiplicity is derived from the documented input, not freshly queried.
 Production Impact: A naive join on a comma-separated list silently drops jobs with multiple parts (like Job 1), making complex maintenance work completely invisible in cost and part-usage analysis.
 
 ### Task 3: Data Contract
