@@ -17,16 +17,21 @@ My personal profile and expectations, you can find [here](Module01/README.md#tas
 
 ## Table of Contents
 
-- [Module 1: IoT Introduction](Module01/README.md), 
+- [Module 1: Introduction and Local-First Foundations](Module01/README.md),
   [Reflection 1](Reflections/ref01.md)
-- [Module 2: Hardware and Basic Electronics](Module02/README.md),
-  [Reflection 2](Reflections/ref02.md),
+- [Module 2: Data Contracts and Reading Legacy Schemas](Module02/README.md),
+  [Reflection 2](Reflections/ref02.md)
 - [Module 3: LLM-Assisted SQL & Query Profiling](Module03/README.md),
   [Reflection 3](Reflections/ref03.md)
-- ...
+- [Module 4: Data Integrity, Constraints & Edge Triggers](Module04/README.md),
+  [Reflection 4](Reflections/ref04.md)
+- [Module 5: Normalization vs. Denormalization](Module05/README.md),
+  [Reflection 5](Reflections/ref05.md)
+- [Module 6a: The Analytical Engine (DuckDB)](Module06a/README.md),
+  [Reflection 6a](Reflections/ref06a.md)
+- [Module 6b: Polyglot Persistence and the Decision](Module06b/README.md),
+  [Reflection 6b](Reflections/ref06b.md)
 
-## Miscellanious
+## Miscellaneous
 
 - [Hardware in my/our possession](Hardware/README.md)
-
-
