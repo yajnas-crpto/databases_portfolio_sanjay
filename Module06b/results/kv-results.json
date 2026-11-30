@@ -1,0 +1,326 @@
+{
+  "sessions_per_run": 50000,
+  "runs": 5,
+  "environment": {
+    "python": "3.14.8",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "dbm_whichdb_observed": "dbm.sqlite3",
+    "dbm_backend_observed": "dbm.sqlite3"
+  },
+  "primary_measurements": {
+    "shelve_write_set_s": {
+      "median_s": 39.703973,
+      "min_s": 38.768325,
+      "max_s": 40.26436,
+      "samples_s": [
+        39.723861,
+        39.138293,
+        39.703973,
+        40.26436,
+        38.768325
+      ]
+    },
+    "shelve_read_get_s": {
+      "median_s": 0.687842,
+      "min_s": 0.652725,
+      "max_s": 0.798656,
+      "samples_s": [
+        0.68925,
+        0.687842,
+        0.667066,
+        0.652725,
+        0.798656
+      ]
+    },
+    "sqlite_write_set_s": {
+      "median_s": 0.21763,
+      "min_s": 0.201887,
+      "max_s": 0.249258,
+      "samples_s": [
+        0.218391,
+        0.21763,
+        0.249258,
+        0.201887,
+        0.212952
+      ]
+    },
+    "sqlite_read_get_s": {
+      "median_s": 3.686192,
+      "min_s": 3.580235,
+      "max_s": 3.809576,
+      "samples_s": [
+        3.686192,
+        3.580235,
+        3.597526,
+        3.809576,
+        3.744162
+      ]
+    }
+  },
+  "statistics": {
+    "shelve_write_set_s": {
+      "median_s": 39.703973,
+      "min_s": 38.768325,
+      "max_s": 40.26436,
+      "samples_s": [
+        39.723861,
+        39.138293,
+        39.703973,
+        40.26436,
+        38.768325
+      ]
+    },
+    "shelve_read_get_s": {
+      "median_s": 0.687842,
+      "min_s": 0.652725,
+      "max_s": 0.798656,
+      "samples_s": [
+        0.68925,
+        0.687842,
+        0.667066,
+        0.652725,
+        0.798656
+      ]
+    },
+    "sqlite_write_set_s": {
+      "median_s": 0.21763,
+      "min_s": 0.201887,
+      "max_s": 0.249258,
+      "samples_s": [
+        0.218391,
+        0.21763,
+        0.249258,
+        0.201887,
+        0.212952
+      ]
+    },
+    "sqlite_read_get_s": {
+      "median_s": 3.686192,
+      "min_s": 3.580235,
+      "max_s": 3.809576,
+      "samples_s": [
+        3.686192,
+        3.580235,
+        3.597526,
+        3.809576,
+        3.744162
+      ]
+    },
+    "shelve_total_s": {
+      "median_s": 40.371038,
+      "min_s": 39.56698,
+      "max_s": 40.917085,
+      "samples_s": [
+        40.413111,
+        39.826135,
+        40.371038,
+        40.917085,
+        39.56698
+      ]
+    },
+    "sqlite_total_s": {
+      "median_s": 3.904583,
+      "min_s": 3.797865,
+      "max_s": 4.011463,
+      "samples_s": [
+        3.904583,
+        3.797865,
+        3.846783,
+        4.011463,
+        3.957114
+      ]
+    }
+  },
+  "storage_median_bytes": {
+    "shelve": 4083712,
+    "sqlite": 3489792
+  },
+  "sqlite_cross_session_query": [
+    [
+      0,
+      12500
+    ],
+    [
+      1,
+      12500
+    ],
+    [
+      2,
+      12500
+    ],
+    [
+      3,
+      12500
+    ]
+  ],
+  "value_equivalence": "PASS for every key in every run",
+  "shelve_caveat": "shelve delegates to platform-specific dbm backends; file layout and timing vary by Python build and OS.",
+  "method": "same generated keys and values; individual sets/gets in both; SQLite writes enclosed in one transaction; get timings include value validation.",
+  "run_details": [
+    {
+      "run": 1,
+      "timings_s": {
+        "shelve_write_set_s": 39.7238613,
+        "shelve_read_get_s": 0.6892499,
+        "sqlite_write_set_s": 0.218391,
+        "sqlite_read_get_s": 3.686192,
+        "shelve_total_s": 40.4131112,
+        "sqlite_total_s": 3.904583
+      },
+      "shelve_dbm_backend": "dbm.sqlite3",
+      "dbm_whichdb_result": "dbm.sqlite3",
+      "shelve_storage_bytes": 4083712,
+      "sqlite_storage_bytes": 3489792,
+      "sqlite_sessions_by_city": [
+        [
+          0,
+          12500
+        ],
+        [
+          1,
+          12500
+        ],
+        [
+          2,
+          12500
+        ],
+        [
+          3,
+          12500
+        ]
+      ]
+    },
+    {
+      "run": 2,
+      "timings_s": {
+        "shelve_write_set_s": 39.138293,
+        "shelve_read_get_s": 0.6878423,
+        "sqlite_write_set_s": 0.2176298,
+        "sqlite_read_get_s": 3.5802354,
+        "shelve_total_s": 39.8261353,
+        "sqlite_total_s": 3.7978652
+      },
+      "shelve_dbm_backend": "dbm.sqlite3",
+      "dbm_whichdb_result": "dbm.sqlite3",
+      "shelve_storage_bytes": 4083712,
+      "sqlite_storage_bytes": 3489792,
+      "sqlite_sessions_by_city": [
+        [
+          0,
+          12500
+        ],
+        [
+          1,
+          12500
+        ],
+        [
+          2,
+          12500
+        ],
+        [
+          3,
+          12500
+        ]
+      ]
+    },
+    {
+      "run": 3,
+      "timings_s": {
+        "shelve_write_set_s": 39.7039727,
+        "shelve_read_get_s": 0.6670656,
+        "sqlite_write_set_s": 0.2492577,
+        "sqlite_read_get_s": 3.5975258,
+        "shelve_total_s": 40.3710383,
+        "sqlite_total_s": 3.8467835
+      },
+      "shelve_dbm_backend": "dbm.sqlite3",
+      "dbm_whichdb_result": "dbm.sqlite3",
+      "shelve_storage_bytes": 4083712,
+      "sqlite_storage_bytes": 3489792,
+      "sqlite_sessions_by_city": [
+        [
+          0,
+          12500
+        ],
+        [
+          1,
+          12500
+        ],
+        [
+          2,
+          12500
+        ],
+        [
+          3,
+          12500
+        ]
+      ]
+    },
+    {
+      "run": 4,
+      "timings_s": {
+        "shelve_write_set_s": 40.2643602,
+        "shelve_read_get_s": 0.6527252,
+        "sqlite_write_set_s": 0.2018871,
+        "sqlite_read_get_s": 3.8095756,
+        "shelve_total_s": 40.9170854,
+        "sqlite_total_s": 4.0114627
+      },
+      "shelve_dbm_backend": "dbm.sqlite3",
+      "dbm_whichdb_result": "dbm.sqlite3",
+      "shelve_storage_bytes": 4083712,
+      "sqlite_storage_bytes": 3489792,
+      "sqlite_sessions_by_city": [
+        [
+          0,
+          12500
+        ],
+        [
+          1,
+          12500
+        ],
+        [
+          2,
+          12500
+        ],
+        [
+          3,
+          12500
+        ]
+      ]
+    },
+    {
+      "run": 5,
+      "timings_s": {
+        "shelve_write_set_s": 38.7683249,
+        "shelve_read_get_s": 0.7986556,
+        "sqlite_write_set_s": 0.2129521,
+        "sqlite_read_get_s": 3.744162,
+        "shelve_total_s": 39.5669805,
+        "sqlite_total_s": 3.9571141
+      },
+      "shelve_dbm_backend": "dbm.sqlite3",
+      "dbm_whichdb_result": "dbm.sqlite3",
+      "shelve_storage_bytes": 4083712,
+      "sqlite_storage_bytes": 3489792,
+      "sqlite_sessions_by_city": [
+        [
+          0,
+          12500
+        ],
+        [
+          1,
+          12500
+        ],
+        [
+          2,
+          12500
+        ],
+        [
+          3,
+          12500
+        ]
+      ]
+    }
+  ]
+}

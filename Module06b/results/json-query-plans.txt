@@ -1,0 +1,9 @@
+SQLite 3.53.1; STRICT used: True
+
+json_extract_expression
+(3, 0, 61, 'SEARCH device USING INDEX ix_device_vendor (<expr>=?)')
+
+arrow_shorthand_same_path
+(2, 0, 216, 'SCAN device')
+
+invalid JSON rejected: CHECK constraint failed: json_valid(meta)

@@ -1,0 +1,81 @@
+{
+  "sqlite_version": "3.53.1",
+  "strict_table_supported_and_used": true,
+  "rows": 3,
+  "json_extract": [
+    [
+      "cnc-01",
+      "Siemens"
+    ],
+    [
+      "cnc-02",
+      "Fanuc"
+    ],
+    [
+      "molder-07",
+      "Arburg"
+    ]
+  ],
+  "arrow_firmware": [
+    [
+      "cnc-01",
+      "4.2"
+    ],
+    [
+      "cnc-02",
+      "3.9"
+    ],
+    [
+      "molder-07",
+      "8.1"
+    ]
+  ],
+  "json_each_cnc01": [
+    [
+      "cnc-01",
+      "calibrated",
+      "2026-01-10"
+    ],
+    [
+      "cnc-01",
+      "firmware",
+      "4.2"
+    ],
+    [
+      "cnc-01",
+      "vendor",
+      "Siemens"
+    ]
+  ],
+  "indexed_vendor_result": [
+    [
+      "cnc-02"
+    ]
+  ],
+  "arrow_vendor_result": [
+    [
+      "cnc-02"
+    ]
+  ],
+  "query_plans": {
+    "json_extract_expression": [
+      [
+        3,
+        0,
+        61,
+        "SEARCH device USING INDEX ix_device_vendor (<expr>=?)"
+      ]
+    ],
+    "arrow_shorthand_same_path": [
+      [
+        2,
+        0,
+        216,
+        "SCAN device"
+      ]
+    ]
+  },
+  "invalid_json_rejection": "CHECK constraint failed: json_valid(meta)",
+  "integrity_check": "ok",
+  "plan_interpretation": "Plans are captured from this SQLite build; expression-index use is observed, not assumed."
+}
