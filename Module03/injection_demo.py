@@ -26,3 +26,6 @@ if __name__ == "__main__":
     except sqlite3.Error as e:
         print("injected : crashed with", e)
     print("safe     :", safe("' OR '1'='1"))       # returns [] — the payload is just data
+
+    # STUDENT INPUT REQUIRED if preserving runtime evidence:
+    # Paste the actual stdout and environment here or link to a saved transcript.
