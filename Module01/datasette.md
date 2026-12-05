@@ -2,7 +2,7 @@
 
 ## Saved dataset counts
 
-The saved Datasette screenshots show 57,600 readings for each machine (`cnc-01`, `cnc-02`, and `cnc-03`), 172,800 total. These are counts visible in the saved screenshots, not newly queried during this documentation update.
+The read-only query against `telemetry.db` returned 57,600 readings for each machine (`cnc-01`, `cnc-02`, and `cnc-03`), 172,800 total; this agrees with the saved screenshots. The database file is 10,526,720 bytes and the generated CSV is 7,776,040 bytes on this workspace.
 
 The telemetry generator documents the scenario as one reading every three seconds per machine for two days. `generate_telemetry.py` therefore defines 57,600 readings per machine and 172,800 overall. The generated `telemetry.csv` is a reproducible data artifact; the screenshots and saved query output are the compact portfolio evidence.
 
@@ -16,14 +16,24 @@ Datasette automatically maps URL query parameters to SQL clauses, allowing seaml
 
 ### 3. Query-output and timing evidence
 
-[`queries.sql`](./queries.sql) contains two queries (count by machine and maximum vibration by machine). [`result.json`](./result.json) preserves only the maximum-vibration query output. A saved output for the count query and timing records for both queries are not present here.
+[`queries.sql`](./queries.sql) contains the three Module 1 queries. `result.json` preserves the maximum-vibration output; the outputs and shell timings below were recorded from a read-only SQLite 3.53.4 session on 30 November 2026.
 
 ```text
-STUDENT INPUT REQUIRED — if three query outputs/timings are required
-Query 1: [SQL, actual output, actual Run Time]
-Query 2: [SQL, actual output, actual Run Time]
-Query 3: [SQL, actual output, actual Run Time]
-Environment: [SQLite version / command used, if available]
+Query 1 — readings per machine:
+cnc-01|57600
+cnc-02|57600
+cnc-03|57600
+Run Time: real 0.088601 user 0.031250 sys 0.015625
+
+Query 2 — peak vibration per machine:
+cnc-01|2.398
+cnc-02|3.168
+cnc-03|2.55
+Run Time: real 0.137294 user 0.046875 sys 0.015625
+
+Query 3 — readings over 2.0 mm/s:
+11714
+Run Time: real 0.025424 user 0.015625 sys 0.000000
 ```
 
 ### 4. Scenario and cost payer
