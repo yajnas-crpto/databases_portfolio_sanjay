@@ -1,0 +1,204 @@
+{
+  "source": "D:\\OneDrive\\Documents\\GitHub\\databases_portfolio_sanjay\\Module03\\warehouse.db",
+  "runs": 3,
+  "environment": {
+    "python": "3.14.8",
+    "sqlite": "3.53.1",
+    "platform": "Windows-11-10.0.22631-SP0",
+    "executable": "D:\\OneDrive\\Documents\\GitHub\\databases_portfolio_sanjay\\.venv\\Scripts\\python.exe"
+  },
+  "variants": {
+    "baseline": {
+      "index": null,
+      "queries": {
+        "dashboard": {
+          "plan": [
+            "SCAN ol",
+            "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR count(DISTINCT)",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "samples_ms": [
+            106.77430033683777,
+            109.51439989730716,
+            107.16689983382821
+          ],
+          "median_ms": 107.16689983382821,
+          "result_rows": 4
+        },
+        "single_day": {
+          "plan": [
+            "SCAN o",
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          "samples_ms": [
+            3.5600000992417336,
+            2.59750010445714,
+            2.304299734532833
+          ],
+          "median_ms": 2.59750010445714,
+          "result_rows": 111
+        },
+        "product_lookup": {
+          "plan": [
+            "SEARCH product USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          "samples_ms": [
+            0.06569968536496162,
+            0.039600301533937454,
+            0.03680028021335602
+          ],
+          "median_ms": 0.039600301533937454,
+          "result_rows": 1
+        }
+      }
+    },
+    "ix_orders_ordered_on": {
+      "index": "ix_orders_ordered_on",
+      "queries": {
+        "dashboard": {
+          "plan": [
+            "SCAN ol",
+            "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR count(DISTINCT)",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "samples_ms": [
+            108.22129994630814,
+            108.20609983056784,
+            109.61510008201003
+          ],
+          "median_ms": 108.22129994630814,
+          "result_rows": 4
+        },
+        "single_day": {
+          "plan": [
+            "SEARCH o USING INDEX ix_orders_ordered_on (ordered_on=?)",
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          "samples_ms": [
+            0.5288999527692795,
+            0.16700010746717453,
+            0.15279976651072502
+          ],
+          "median_ms": 0.16700010746717453,
+          "result_rows": 111
+        },
+        "product_lookup": {
+          "plan": [
+            "SEARCH product USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          "samples_ms": [
+            0.057800207287073135,
+            0.03929995000362396,
+            0.03900006413459778
+          ],
+          "median_ms": 0.03929995000362396,
+          "result_rows": 1
+        }
+      }
+    },
+    "ix_orderline_order": {
+      "index": "ix_orderline_order",
+      "queries": {
+        "dashboard": {
+          "plan": [
+            "SCAN ol",
+            "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR count(DISTINCT)",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "samples_ms": [
+            106.24690027907491,
+            104.90040015429258,
+            104.53090025112033
+          ],
+          "median_ms": 104.90040015429258,
+          "result_rows": 4
+        },
+        "single_day": {
+          "plan": [
+            "SCAN o",
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          "samples_ms": [
+            3.6929999478161335,
+            2.2676000371575356,
+            2.3551001213490963
+          ],
+          "median_ms": 2.3551001213490963,
+          "result_rows": 111
+        },
+        "product_lookup": {
+          "plan": [
+            "SEARCH product USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          "samples_ms": [
+            0.05910033360123634,
+            0.040300190448760986,
+            0.038700178265571594
+          ],
+          "median_ms": 0.040300190448760986,
+          "result_rows": 1
+        }
+      }
+    },
+    "ix_orderline_product": {
+      "index": "ix_orderline_product",
+      "queries": {
+        "dashboard": {
+          "plan": [
+            "SCAN ol",
+            "SEARCH o USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)",
+            "SEARCH p USING INTEGER PRIMARY KEY (rowid=?)",
+            "USE TEMP B-TREE FOR GROUP BY",
+            "USE TEMP B-TREE FOR count(DISTINCT)",
+            "USE TEMP B-TREE FOR ORDER BY"
+          ],
+          "samples_ms": [
+            104.62210001423955,
+            103.10850013047457,
+            104.70309993252158
+          ],
+          "median_ms": 104.62210001423955,
+          "result_rows": 4
+        },
+        "single_day": {
+          "plan": [
+            "SCAN o",
+            "SEARCH c USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          "samples_ms": [
+            3.7036999128758907,
+            2.289100084453821,
+            2.3857001215219498
+          ],
+          "median_ms": 2.3857001215219498,
+          "result_rows": 111
+        },
+        "product_lookup": {
+          "plan": [
+            "SEARCH product USING INTEGER PRIMARY KEY (rowid=?)"
+          ],
+          "samples_ms": [
+            0.05950033664703369,
+            0.040499959141016006,
+            0.039599835872650146
+          ],
+          "median_ms": 0.040499959141016006,
+          "result_rows": 1
+        }
+      }
+    }
+  }
+}
