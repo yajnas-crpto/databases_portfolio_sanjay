@@ -18,10 +18,24 @@ ORDER BY revenue DESC;
 
 **My Predicted Plan:** SCAN customer, SCAN orders, SEARCH order_line, SEARCH product.
 
-**Actual Plan (EXPLAIN QUERY PLAN):**
-`SCAN c`
-`SCAN o`
-`SEARCH ol USING AUTOMATIC COVERING INDEX (order_id=?)`
-`SEARCH p USING INTEGER PRIMARY KEY (rowid=?)`
-`USE TEMP B-TREE FOR GROUP BY`
-`USE TEMP B-TREE FOR ORDER BY`
+**Actual result and plan (read-only recheck, 30 November 2026):**
+
+```text
+Bielefeld|500|11242176.0
+Gütersloh|500|8422344.0
+Münster|500|5493504.0
+Paderborn|500|2815656.0
+```
+
+```text
+QUERY PLAN
+|--SCAN ol
+|--SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+|--SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+|--SEARCH p USING INTEGER PRIMARY KEY (rowid=?)
+|--USE TEMP B-TREE FOR GROUP BY
+|--USE TEMP B-TREE FOR count(DISTINCT)
+`--USE TEMP B-TREE FOR ORDER BY
+```
+
+This current plan differs from the earlier saved plan description, which reported an automatic covering-index search of `order_line`. The current read-only run scans `order_line` and performs primary-key lookups for the joined tables. It still uses temporary B-trees for grouping, distinct counting, and ordering. Plans can differ with database contents, statistics, and SQLite build; the current transcript supersedes the earlier text for this database on this run.

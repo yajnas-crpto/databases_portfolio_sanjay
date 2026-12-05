@@ -26,7 +26,7 @@
 - **Help received:** Discussing the normalization and denormalization tasks with the group helped me understand the different design choices and their trade-offs.
 - **Help given:** We supported the new members as they joined the pod and helped each other understand the module tasks.
 - **Contributions:** I worked on creating the flat dataset, organizing the data into related tables, and comparing the normalized and denormalized approaches.
-### AI Verification and Self-Assessment Prompts
+### AI Verification and Self-Assessment
 
-- [STUDENT INPUT REQUIRED: Which AI-generated suggestion, if any, did you verify against your Module 5 schema, dependency analysis, query results, or benchmark? Describe the check and outcome.]
-- [STUDENT INPUT REQUIRED: Assess your progress against Module 5's goals for functional dependencies, 1NF–3NF, anomalies, and workload trade-offs. Use evidence from your own work.]
+- **AI verification:** The saved Module 5 work does not identify a specific AI-generated suggestion or a check against the schema or benchmark, so I cannot describe a particular AI verification event. The technical conclusions in this reflection are supported by the documented dependency analysis, queries, plans, and measured results.
+- **Self-assessment:** I can identify `(job_id, part_no)` as the candidate key for the job-part relation and explain how the partial and transitive dependencies motivate the normalized design. The benchmark helped me compare its repeated dashboard reads and single-row updates with the reporting table's query speed, larger storage use, and wider update. I understand why the reporting table can help a read-heavy workload while adding maintenance cost. I would like more practice deciding when that trade-off is worthwhile for a real workload.

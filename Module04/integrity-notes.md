@@ -53,7 +53,7 @@ The saved table output shows `reading_id = 1`, `sensor_id = 1`, `metric = temp_c
 
 **Most surprising thing the pod recorded:** An unconstrained `REAL`-affinity column accepted `hot`; `typeof()` showed that the value was stored as text. SQLite attempts affinity conversions, but without stricter rules it can retain values of another storage class. A numeric-looking string such as `'7'` can convert to a number, while nonnumeric text such as `'abc'` remains text.
 
-**Hardest constraint recorded:** `CHECK` behavior with `NULL`. Confirm this matches your pod's discussion; replace it with the actual hardest constraint if your pod identified a different one. A `CHECK (value BETWEEN -273.15 AND 5000)` can accept `NULL`, because the condition evaluates to unknown rather than false. Pair it with `NOT NULL` when null values are not allowed.
+**Hardest constraint recorded:** `CHECK` behavior with `NULL`. The pod notes identify this as the hardest constraint to reason about: a `CHECK (value BETWEEN -273.15 AND 5000)` can accept `NULL`, because the condition evaluates to unknown rather than false. Pair it with `NOT NULL` when null values are not allowed.
 
 Other examples discussed were that `UNIQUE (sensor_id, metric)` permits multiple rows containing `NULL` in a key column, and that a `STRICT` integer column may losslessly convert text `'1.0'` to integer `1` while rejecting `1.5`.
 

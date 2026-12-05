@@ -16,5 +16,6 @@
 
 ## Personal adoption
 
-- My choice and evidence: [STUDENT INPUT REQUIRED]
-- Actual peer feedback, if received, and whether it changed my view: [STUDENT INPUT REQUIRED]
+I would use SQLite as the operational source, with DuckDB over validated Parquet for large recurring reports where freshness can be managed. For session state, I would choose SQLite when writes and relational filtering matter, and consider `shelve` only when exact-key reads dominate. This follows the saved write/read measurements, the cross-session SQL query, and the analytical results from Module 6a.
+
+The reflection records group discussion and mutual support, but it does not identify specific peer feedback about this choice or a change of view. No such feedback is claimed here.

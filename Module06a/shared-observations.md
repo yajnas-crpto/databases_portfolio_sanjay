@@ -38,7 +38,4 @@ The recorded evidence supports keeping authoritative updates and small transacti
 
 ## Individual review template
 
-- My preferred workload split: [STUDENT INPUT REQUIRED]
-- Actual pod discussion or feedback I received: [STUDENT INPUT REQUIRED; leave blank if none]
-- Did that feedback change my view? [STUDENT INPUT REQUIRED]
-- Evidence or trade-off that informed my view: [STUDENT INPUT REQUIRED]
+The student's reflection supports using SQLite for transactional operations and DuckDB/Parquet for analytical reporting when refresh and freshness costs are acceptable. It records shared pod work and occasional help but no specific peer comment or changed decision. The measured query and boundary comparisons above are the evidence supporting this workload split.

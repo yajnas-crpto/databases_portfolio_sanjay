@@ -33,7 +33,7 @@
 - **Help received:** Working through the tasks with my teammates helped me understand the integrity rules and debug issues, especially when testing foreign-key enforcement.
 - **Help given:** I helped Sebastian identify and fix the foreign-key setting issue in his new connection.
 - **Contributions:** I completed the individual edge database tasks, tested constraints and triggers, and worked through the Python `UPSERT` and read-only access examples.
-### AI Verification and Self-Assessment Prompts
+### AI Verification and Self-Assessment
 
-- [STUDENT INPUT REQUIRED: Which AI-generated suggestion, if any, did you verify against your own Module 4 SQL output or code? State what you checked and what you found.]
-- [STUDENT INPUT REQUIRED: Assess your progress against Module 4's goals for constraints, idempotent ingestion, triggers, and access control. Use evidence from your work.]
+- **AI verification:** The saved Module 4 materials do not identify a particular AI-generated suggestion or prompt, so I cannot name a specific suggestion that I checked. The documented conclusions are supported by the saved SQL, script behavior, query outputs, and benchmark results.
+- **Self-assessment:** The constraint and ingestion evidence shows that I can explain why `CHECK`, `STRICT`, keys, and foreign keys protect different rules, and why `UPSERT` prevents duplicate reading contents on replay. The trigger outputs helped me understand the alarm and audit side effects, while the timing comparison showed that trigger work has a measurable cost for this workload. I can explain connection-level read-only access and the difference between that and server roles. The exact Windows ACL transcript was not recoverable in the current environment, so I would need to repeat that part in the intended environment before claiming its command-level proof.

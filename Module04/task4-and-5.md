@@ -18,10 +18,10 @@ On a PostgreSQL server, access control can use roles and grants such as `CREATE 
 
 # Task 5 (Stretcher): Break Your Own Alarm
 The difference between BEFORE and AFTER Triggers:
-If we switch the alarm trigger to BEFORE INSERT, the alarm gets written to the alarm table before the reading is actually committed to the primary reading table.
+With a BEFORE trigger, its body runs before the new reading is stored. That does not mean a trigger side effect survives if the reading is rejected: the trigger's write is part of the same SQL statement.
 
 Why AFTER is the right default:
-If the primary INSERT INTO reading fails (e.g., due to a STRICT type violation or a CHECK constraint violation), a BEFORE trigger would still execute and log an alarm for a reading that was ultimately rejected by the database. AFTER INSERT guarantees that the alarm is only generated if the primary data was safely written to the disk.
+In the documented test, inserting `value = 9000` fired the BEFORE trigger, then failed the `CHECK` constraint. SQLite aborted the statement and rolled back the alarm write, so no phantom alarm remained. An AFTER INSERT trigger is still the clearer default when an alarm should describe a successfully accepted reading: it runs only after the row passes the constraints and is inserted. This conclusion follows the saved failure output, which reported the CHECK error and no new alarm row.
 ## Access-control recheck (2026-11-29)
 
 The checks used the existing database read-only and a separate temporary file copy for the Windows ACL test. The view query returned:
@@ -33,12 +33,4 @@ The checks used the existing database read-only and a separate temporary file co
 
 A `mode=ro` connection successfully selected all 4 readings; its attempted `DELETE` failed with `attempt to write a readonly database`. On a temporary copy, I added a Windows deny-write ACL for the current user: `SELECT COUNT(*)` returned 4 and a `DELETE` failed with the same read-only database error. The original file ACL was restored before deleting the temporary copy. This confirms both connection-level and Windows file-level write rejection in this environment. Unlike `mode=ro`, an OS ACL applies to every process running under the denied identity; protect the database directory and related files as well when defining a real deployment boundary.
 
-**Transcript gap:** The saved notes do not preserve the exact Windows ACL command or its terminal output. The summary above records the result, but anyone reproducing or submitting command-level proof should add the actual command/session transcript here. Do not reconstruct the command from memory as if it were the original evidence.
-
-```text
-STUDENT INPUT REQUIRED — exact ACL evidence
-Command used on the temporary copy: [paste actual command]
-Identity and target (no secrets): [record actual values]
-Observed read/write results: [paste actual output]
-Restoration/cleanup output: [paste actual output, if captured]
-```
+**ACL evidence limitation:** The saved summary does not include the original Windows ACL command or terminal transcript. A new check on a disposable copy on 30 November 2026 successfully applied a deny-write ACL with `icacls`, but under the current tool execution identity both an ordinary `SELECT` and `DELETE` then failed with `unable to open database file`. The copy's original ACL was restored and the copy removed. This attempt did not reproduce the earlier summary's successful `SELECT COUNT(*) = 4`; it is not a substitute for the original test. The `mode=ro` connection test is separately documented and did return four rows while rejecting `DELETE`.

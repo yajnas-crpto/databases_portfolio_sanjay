@@ -12,15 +12,8 @@ No personal PostgreSQL session or instructor demonstration is recorded here. The
 
 | Exercise | Actual context/output | Observation and interpretation |
 |---|---|---|
-| Assigned query | [STUDENT INPUT REQUIRED] | [STUDENT INPUT REQUIRED] |
-| Two-writer activity | [STUDENT INPUT REQUIRED: which operation waited/committed and final state] | [STUDENT INPUT REQUIRED] |
-| Instructor server stop | [STUDENT INPUT REQUIRED: what clients actually experienced] | [STUDENT INPUT REQUIRED] |
+| Assigned query | Not recorded: no course-server session or query output is present. | Unavailable without the actual course exercise. |
+| Two-writer activity | Not recorded: no client/wait/final-state observation is present. | Unavailable without the actual concurrent-writer exercise. |
+| Instructor server stop | Not recorded: no client failure/recovery observation is present. | Unavailable without the instructor demonstration. |
 
-- [STUDENT INPUT REQUIRED: Actual PostgreSQL observation — what became easier? Include what you ran and where.]
-- [STUDENT INPUT REQUIRED: Actual PostgreSQL observation — what became harder? Include the connection or administration step you experienced.]
-- [STUDENT INPUT REQUIRED: Actual PostgreSQL observation — what happened during the instructor’s server-stop demonstration? Do not fill this until observed.]
-- [STUDENT INPUT REQUIRED: Neighbouring-pod discussion or result comparison.]
-- [STUDENT INPUT REQUIRED: Personal engineering judgment after comparing evidence.]
-- [STUDENT INPUT REQUIRED: How any AI-generated suggestion was checked against SQL output, a plan, documentation, or measurements.]
-
-No PostgreSQL server was configured or contacted by the local scripts. These placeholders intentionally distinguish runnable local evidence from instructor- and student-dependent observations.
+The student's reflection records occasional group clarification and discussion of database choices, but no specific neighboring-pod comparison or feedback about the decision is preserved. The reflection also says AI suggestions were checked against experiment results, SQL, and plans; no particular generated suggestion is identified. Personal engine reasoning is summarized in [`decision-record.md`](./decision-record.md). No PostgreSQL server was configured or contacted by the local scripts.

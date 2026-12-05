@@ -6,14 +6,9 @@ This portfolio does not contain server credentials, and no course PostgreSQL ser
 
 No personal participation or PostgreSQL observations are recorded here. The exercise is designed to compare a local embedded database with a server reached by multiple clients: query access, concurrent writers/transaction coordination, and what clients experience when the server becomes unavailable. The items below are expected learning points, not results observed by this student. This shared guide can be reused by pod mates, who should record their own actual participation separately.
 
-## Connection details (student fills in locally)
+## Connection details
 
-- Host: `[INSTRUCTOR PROVIDED HOST]`
-- Port: `[INSTRUCTOR PROVIDED PORT; often 5432, but verify]`
-- Database: `[INSTRUCTOR PROVIDED DATABASE]`
-- Username/role: `[INSTRUCTOR PROVIDED ROLE]`
-- Password: enter through the approved browser UI or a local secret prompt; do not paste it into this file or Git.
-- Client: course browser UI or `psql`; record client/version: `[STUDENT INPUT REQUIRED]`.
+No course host, port, database, role, or client details are recorded in the portfolio. They were not supplied for this work. If the course connection is used later, take the details from the instructor/LMS and never store a password in this file or Git.
 
 For a local `psql` client, use placeholders and let `psql` prompt for the password:
 
@@ -46,7 +41,7 @@ GROUP BY vendor
 ORDER BY vendor;
 ```
 
-Record the actual query output and elapsed time here: `[STUDENT INPUT REQUIRED: actual server query result and context]`.
+No actual server query output or elapsed time is recorded; the connection exercise was not performed.
 
 ## Two-writer observation
 
@@ -73,9 +68,9 @@ Record which statement waited, the final row value, and the client behavior. Use
 
 | Activity | Date/client/database context (no credentials) | Actual query or operation/output | What became easier? | What became harder or failed? |
 |---|---|---|---|---|
-| Query output | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED |
-| Two independent writers | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED (which statement waited/committed and final value) | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED |
-| Instructor server-stop demonstration | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED (what clients actually showed) | STUDENT INPUT REQUIRED | STUDENT INPUT REQUIRED |
+| Query output | Not recorded | Not recorded | Not observed | Not observed |
+| Two independent writers | Not recorded | Not recorded | Not observed | Not observed |
+| Instructor server-stop demonstration | Not recorded | Not recorded | Not observed | Not observed |
 
 Do not fill a row from expected behavior or theory. If the exercise was not attended, leave it unfilled and say no personal observation was recorded.
 

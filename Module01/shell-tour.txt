@@ -1,30 +1,44 @@
 # SQLite shell tour evidence
 
-## Saved example
-
-The saved transcript contains a `reading` table definition, grouped peak-vibration output, and this timing:
+The commands below were run read-only against `Module01/telemetry.db` with SQLite 3.53.4 on 30 November 2026. The `sqlite>` prompts are formatted for readability; the commands were issued to the CLI separately, not captured as one interactive session.
 
 ```text
-Run Time: real 0.000158 user 0.000000 sys 0.000000
-```
-
-The separate [`tour.sql`](./tour.sql) file is a small SQL dump with schema and three sample rows. It is not a transcript of `.dump` against the telemetry database.
-
-## Evidence still to record
-
-The current transcript does not preserve the required shell session for `.tables`, `.schema`, a timed telemetry query, `.dump`, and a favourite dot-command. If these are required for submission, paste the actual shell commands and output here after running them against the intended database. Do not substitute the small `tour.sql` example for a new `.dump` transcript.
-
-```text
-STUDENT INPUT REQUIRED — actual SQLite shell transcript
 sqlite> .tables
-[paste actual output]
+readings
+
 sqlite> .schema readings
-[paste actual output]
-sqlite> .timer on
-sqlite> [paste the query and its actual output]
-Run Time: real ... user ... sys ...
-sqlite> .dump readings
-[paste or link the actual dump evidence]
-sqlite> [favourite dot-command]
-[paste actual output and one sentence on why it is useful]
+CREATE TABLE readings(
+        ts           TEXT    NOT NULL,
+        machine      TEXT    NOT NULL,
+        temp_c       REAL    NOT NULL,
+        vib_rms      REAL    NOT NULL,
+        spindle_load REAL    NOT NULL
+    );
 ```
+
+## Timed queries
+
+The queries and outputs below came from the saved telemetry database. SQLite shell `.timer` values are CPU and elapsed times reported by this run; they can vary between runs and machines.
+
+```text
+sqlite> .timer on
+sqlite> SELECT machine, COUNT(*) AS n FROM readings GROUP BY machine;
+cnc-01|57600
+cnc-02|57600
+cnc-03|57600
+Run Time: real 0.088601 user 0.031250 sys 0.015625
+
+sqlite> SELECT machine, MAX(vib_rms) AS peak_vib FROM readings GROUP BY machine;
+cnc-01|2.398
+cnc-02|3.168
+cnc-03|2.55
+Run Time: real 0.137294 user 0.046875 sys 0.015625
+
+sqlite> SELECT COUNT(*) AS over_alarm FROM readings WHERE vib_rms > 2.0;
+11714
+Run Time: real 0.025424 user 0.015625 sys 0.000000
+```
+
+## Dump and favourite dot-command
+
+[`tour.sql`](./tour.sql) contains the saved `.dump`-style schema and data for the small `tour` example (one table and three rows); it is not a dump of the full telemetry database. `.schema readings` is useful here because it shows the actual table definition directly from the database.

@@ -29,6 +29,6 @@ From the repository root:
 
 The JSON script rebuilds only its generated `polyglot.db`, using a temporary database and replacing the result after its checks pass. The key-value benchmark uses temporary stores, removes them after measurement, and writes only benchmark CSV/JSON evidence. Report all four measurements independently: shelve set, shelve get, SQLite set, SQLite get. `shelve` delegates to a platform-specific dbm implementation, so file formats and timings can differ materially between systems.
 
-## Personal, group, and instructor evidence still required
+## Personal, group, and instructor evidence
 
-Complete the visible `[STUDENT INPUT REQUIRED: ...]` prompts in `engine-notes.md`, `decision-record.md`, and `Reflections/ref06b.md` only from actual experience. `server_comparison.md` requires the instructor’s real host/database/role and actual session observations. Neighbouring-pod defence, peer feedback, and any changed decision remain unfilled until they occur. The one-engine answer in the decision record is a draft technical recommendation, not the student’s personal defended decision.
+The student's workload choice and learning assessment are documented in `decision-record.md` and `Reflections/ref06b.md`. No specific peer feedback is preserved. The actual PostgreSQL query, two-writer, and instructor server-stop observations are unavailable because no course server session or demonstration was recorded; technical expectations are kept separate from observed results.

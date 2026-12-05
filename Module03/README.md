@@ -24,14 +24,14 @@ I prompted an LLM to generate a complex aggregation query, predicted the executi
 * **Evidence:** [task1-profiling.md](./task1-profiling.md)
 
 ### Index Benchmarking (Task 2)
-The earlier report contains approximate medians and plan descriptions, but raw timing samples and before/after plan transcripts are not preserved. [`bench.py`](./bench.py) now defines a safe future comparison using independent temporary copies; it has not been run for this update. See [`benchmark-results.md`](./benchmark-results.md) for the evidence table to complete from an actual run.
+[`bench.py`](./bench.py) compares read-only source data using isolated temporary copies. The recorded three-run comparison, raw samples, plans, and result-equivalence checks are in [`benchmark-results.md`](./benchmark-results.md) and [`benchmark-run.json`](./benchmark-run.json).
 * **Database Setup:** [setup.sql](./setup.sql)
 * **Python Benchmark:** [bench.py](./bench.py)
 * **Results & Proof:** [benchmark-results.md](./benchmark-results.md)
 
 ### Security: SQL Injection (Task 3)
-The demonstration code contrasts a string-built query with a bound-parameter query using the classic `' OR '1'='1` payload. The code explains the expected behavior, but no saved stdout transcript is included.
-* **Evidence:** [injection_demo.py](./injection_demo.py) and [injection notes/output template](./injection-notes.md)
+The demonstration code contrasts a string-built query with a bound-parameter query using the classic `' OR '1'='1` payload. The actual output and explanation are in [`injection-notes.md`](./injection-notes.md).
+* **Evidence:** [injection_demo.py](./injection_demo.py) and [injection notes and captured output](./injection-notes.md)
 
 ### Individual relational algebra (Task 4)
 

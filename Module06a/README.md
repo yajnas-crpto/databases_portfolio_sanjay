@@ -11,7 +11,7 @@ The official Module 6a specification marks its draft boundary as provisional. Th
 - `race.py` — verifies and benchmarks equivalent dashboard and monthly queries with warm-ups, seven interleaved runs by default, medians, min/max, and speedup ratios.
 - `explain.py` — saves DuckDB `EXPLAIN ANALYZE` for the same dashboard and monthly SQL templates used by `race.py`.
 - `boundary.py` — compares single-row inserts, batched/repeated inserts, point lookups, and a small selective query in isolated in-memory databases.
-- `duckdb-notes.md`, `decision.md` — technical notes and a measured engineering memo. Discussion and personal sections remain placeholders.
+- `duckdb-notes.md`, `decision.md` — technical notes and a measured engineering memo with the student's workload choice. Specific peer feedback is not recorded.
 - `shared-observations.md` — reusable account of the recorded measurements, plans, workload interpretation, and per-student review prompts.
 - `benchmark-results/` — machine-specific JSON/CSV measurements, plans, and validation outputs.
 
@@ -38,4 +38,4 @@ Generated source CSV, SQLite databases, and Parquet files are ignored by Git. Be
 
 The pipeline validates source and output row counts, date bounds, total sums, dashboard groups, and month-by-machine aggregates. `EXPLAIN ANALYZE` runs the actual query; the scan and group-by operators should be read from the saved output rather than presumed. `boundary.py` deliberately tests OLTP-style operations where SQLite may be the better fit. The zstd paragraph in `decision.md` reports measured file sizes and timing on this machine and discusses refresh failure and staleness.
 
-Still for the student: nearest-pod discussion, observed surprises, peer comparisons/defence, personal engineering choice, and personal reflection in `Reflections/ref06a.md`. The intense `refresh.py` track and the S1/S2/S3 stretchers are optional; no `refresh.py` implementation is required here.
+The personal workload choice and learning assessment are documented in `decision.md` and `Reflections/ref06a.md`. No specific nearest-pod prediction, peer comment, or defence feedback is preserved. The intense `refresh.py` track and the S1/S2/S3 stretchers are optional; no `refresh.py` implementation is required here.

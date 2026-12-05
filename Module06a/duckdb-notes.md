@@ -18,14 +18,6 @@ The core homework's zstd result is in `benchmark-results/parquet-validation.json
 
 **Refresh paragraph (core memo evidence):** After each shift or on a scheduled nightly run, export a consistent SQLite snapshot to a temporary CSV, build a new Parquet file beside the current one, and validate row count, date range, aggregate checksum, and selected grouped results. Replace the published file only after validation succeeds, keeping the previous file until then; if export or validation fails, retain the prior copy and raise an alert. A refresh that stops silently makes reports stale, so publish the source snapshot time and last successful refresh time, alert on a missed deadline, and state the maximum age users should expect. The refresh interval is an operational target, not a guarantee when the schedule, source, or validation fails.
 
-## Human discussion and reflection prompts
-
-- [STUDENT INPUT REQUIRED: What surprised you in the engine race, and why?]
-- [STUDENT INPUT REQUIRED: Which nearest-pod prediction or explanation changed after seeing the evidence?]
-- [STUDENT INPUT REQUIRED: What peer comparison or defence feedback did you receive?]
-- [STUDENT INPUT REQUIRED: What would you choose for your own workload, and what trade-off do you accept?]
-- [STUDENT INPUT REQUIRED: Complete `Reflections/ref06a.md`, including how any AI suggestion was checked against code, query output, or a plan.]
-
 ## SQLite query plans and comparison
 
 The actual SQLite plans for the same dashboard and monthly SQL are saved in [`benchmark-results/sqlite-explain-query-plan.txt`](./benchmark-results/sqlite-explain-query-plan.txt). They were obtained with SQLite 3.53.1 from `history.db` using a `mode=ro` connection. Both plans report `SCAN report_history` and `USE TEMP B-TREE FOR GROUP BY`; the dashboard filter did not produce an indexed search in this plan. These are SQLite planner descriptions, not measured elapsed times.
@@ -34,9 +26,6 @@ The existing DuckDB `EXPLAIN ANALYZE` output reports `READ_PARQUET` followed by 
 
 ## Work arrangement and personal review
 
-The work arrangement recorded for this module is: individual tasks were completed independently, with occasional mutual help; pod tasks were done together with everyone contributing. Add only specific examples that you personally remember.
+The work arrangement recorded for this module is: individual tasks were completed independently, with occasional mutual help; pod tasks were done together with everyone contributing. The reflection describes that arrangement but does not preserve a specific nearest-pod prediction, peer comment, or defence feedback.
 
-- [STUDENT INPUT REQUIRED: Which plan detail or measured result most influenced your own engine choice, and why?]
-- [STUDENT INPUT REQUIRED: What nearest-pod discussion or peer feedback did you actually receive?]
-- [STUDENT INPUT REQUIRED: How did you verify an AI suggestion against a query, plan, code, or measurement?]
-- [STUDENT INPUT REQUIRED: Assess your progress against the Module 6a learning goals using your own evidence.]
+The student's recorded choice is to use SQLite for transactional work and DuckDB/Parquet for analytics when the measured gain justifies the copy and its refresh work. The reflection states that AI suggestions were checked against SQL, plans, and benchmark results, but does not identify a particular suggestion. The self-assessment in [`Reflections/ref06a.md`](../Reflections/ref06a.md) notes confidence explaining workload fit and a desire for more practice with complex plans and larger workloads.

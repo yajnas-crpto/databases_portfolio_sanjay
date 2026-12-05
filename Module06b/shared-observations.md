@@ -34,6 +34,4 @@ The course PostgreSQL exercise is intended to make multi-client coordination and
 
 ## Pod mate review
 
-- Finding that matters most to me: [STUDENT INPUT REQUIRED]
-- My preferred use for each approach: [STUDENT INPUT REQUIRED]
-- Actual peer feedback, if received, and whether it changed my view: [STUDENT INPUT REQUIRED]
+The student's reflection says the JSON, key-value, and theory exercises helped explain why database choice depends on workload. A reasonable choice from the saved results is SQLite when session writes and relational queries matter, and `shelve` when exact-key reads dominate; the JSON experiment also shows where validation and expression-index matching matter. The reflection records group learning, but no specific peer feedback or changed decision is preserved.

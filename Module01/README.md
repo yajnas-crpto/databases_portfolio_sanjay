@@ -14,12 +14,17 @@
 - [LLM-assisted profiling](./llm-profiling.md)
 - [Environment check script](../uv-check.py)
 
-The `uv-check.py` source is present, but no output transcript is saved with Module 1. If version-output evidence is required, paste the actual output and the invocation used below; do not infer package versions from the script itself.
+The following is the actual output of `.\.venv\Scripts\python.exe uv-check.py` in this repository on 30 November 2026. It records the environment without installing or changing dependencies.
 
 ```text
-STUDENT INPUT REQUIRED — actual environment-check output
-Command: [paste actual command]
-Output: [paste actual output, including Python/SQLite and package versions]
+uv-managed Python: D:\OneDrive\Documents\GitHub\databases_portfolio_sanjay\.venv\Scripts\python.exe
+python             3.14.8
+sqlite (stdlib)    3.53.1
+duckdb             1.5.6
+datasette          0.65.5
+sqlite-utils       4.2.1
+pydantic           2.14.0
+sqlalchemy         2.1.4
 ```
 
 ## Task Inspirations

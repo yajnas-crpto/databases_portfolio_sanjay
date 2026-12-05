@@ -70,6 +70,8 @@ m:n (Many-to-Many): This is hidden inside a single comma-separated text string (
 
 ### Task 2: Integrity Defects
 
+The five defect queries were run read-only against `Module02/legacy.db` on 30 November 2026. Results matched the saved orphan, duplicate-key, and invalid-date rows; the text comparison and comma-list join are corrected below to match the actual output.
+
 -- Defect 1: orphan maintenance jobs (machine_name not in machine)
 SELECT m.job_id, m.machine_name
 FROM maint_job m
@@ -86,7 +88,7 @@ Production Impact: Duplicate part numbers corrupt inventory tracking, potentiall
 
 -- Defect 3: unit_price stored as text — a numeric comparison fails silently
 SELECT part_no, unit_price FROM part WHERE unit_price < '15';   -- 'text ordering', not money!
-Saved result: `P-1001|12.50` and `P-1002|48.00`. This saved output is inconsistent with the documented TEXT values and predicate. SQLite compares these strings lexicographically: `'12.50' < '15'` is true, while `'48.00' < '15'` is false. From the documented setup rows, the expected matching row is P-1001 only; the saved P-1002 row is not supported by the predicate. This is a correction derived from the saved inputs, not a fresh query run.
+Read-only result (30 November 2026): `P-1001|12.50`. The column is `TEXT`, so this predicate compares text values rather than numeric prices. `'12.50' < '15'` is true lexicographically; `'48.00' < '15'` is false. The earlier saved output that included P-1002 was inconsistent with the predicate.
 Production Impact: Text ordering does not implement numeric price comparison. For example, lexical ordering can disagree with numeric ordering (`'9.90'` sorts after `'15'` as text although 9.90 is numerically less than 15). Store prices as a numeric type and use a numeric parameter.
 
 -- Defect 4: installed dates that are not dates
@@ -101,7 +103,7 @@ FROM maint_job j
 JOIN part p ON p.part_no = j.parts_used;   -- the list is not a key
 -- Job 2 matches both duplicate P-1003 rows; job 3 matches P-1001 once.
 -- Job 1's comma-separated value and Job 4's NULL do not match a part_no.
-Saved result: `2|Coolant filter`, `3|Ball bearing 6203`. The setup contains two identical P-1003 rows, so the join implied by the saved schema produces Job 2 twice. The saved output omits that duplicate; this expected row multiplicity is derived from the documented input, not freshly queried.
+Read-only result (30 November 2026): `2|Coolant filter` twice, then `3|Ball bearing 6203`. The duplicate P-1003 part rows each join to Job 2. Job 1's comma-separated value and Job 4's `NULL` do not match any `part_no`.
 Production Impact: A naive join on a comma-separated list silently drops jobs with multiple parts (like Job 1), making complex maintenance work completely invisible in cost and part-usage analysis.
 
 ### Task 3: Data Contract
@@ -151,10 +153,39 @@ CREATE TABLE job_part (
 ```sql
 CREATE TABLE machine_single (
     machine_id INTEGER PRIMARY KEY,
-    serial_no TEXT NOT NULL,
-    machine_type TEXT NOT NULL,  -- Discriminator: 'CNC' or 'Molder'
-    axes INTEGER,                -- CNC only (must allow NULL)
-    clamping_force_tons INTEGER  -- Molder only (must allow NULL)
-);
+    serial_no TEXT NOT NULL UNIQUE,
+    machine_type TEXT NOT NULL CHECK (machine_type IN ('CNC', 'Molder')),
+    axes INTEGER,
+    clamping_force_tons INTEGER,
+    CHECK (
+        (machine_type = 'CNC' AND axes IS NOT NULL AND clamping_force_tons IS NULL)
+        OR
+        (machine_type = 'Molder' AND axes IS NULL AND clamping_force_tons IS NOT NULL)
+    )
+) STRICT;
 ```
 
+The table-level `CHECK` keeps each row in exactly one of the two subtypes and requires the corresponding subtype field.
+
+**Alternative 2: Base machine table plus subtype tables (Class Table Inheritance)**
+
+```sql
+CREATE TABLE machine_base (
+    machine_id INTEGER PRIMARY KEY,
+    serial_no TEXT NOT NULL UNIQUE
+) STRICT;
+
+CREATE TABLE cnc_mill (
+    machine_id INTEGER PRIMARY KEY REFERENCES machine_base(machine_id),
+    axes INTEGER NOT NULL CHECK (axes > 0)
+) STRICT;
+
+CREATE TABLE injection_molder (
+    machine_id INTEGER PRIMARY KEY REFERENCES machine_base(machine_id),
+    clamping_force_tons INTEGER NOT NULL CHECK (clamping_force_tons > 0)
+) STRICT;
+```
+
+The subtype tables avoid nullable subtype-specific columns and support subtype-specific attributes. A machine could still appear in both subtype tables; enforcing the disjointness rule would need a trigger or application-level rule.
+
+**Decision:** For this small, disjoint set of two machine types, I would use the single table with a discriminator. Its `CHECK` enforces subtype membership in one row and avoids joins. If the subtypes gained many distinct attributes or more complex rules, I would reconsider separate subtype tables and explicitly enforce disjointness.
