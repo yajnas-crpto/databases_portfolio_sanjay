@@ -6,3 +6,8 @@
 *.parquet
 .env
 __pycache__/
+# Generated Module 6 source export
+/Module06a/report_jobpart.csv
+
+# Regenerable Module 1 telemetry export (generator: Module01/generate_telemetry.py)
+/Module01/telemetry.csv
