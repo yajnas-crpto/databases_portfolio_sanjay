@@ -34,6 +34,8 @@ My personal profile and expectations, you can find [here](Module01/README.md#tas
   [Reflection 6a](Reflections/ref06a.md)
 - [Module 6b: Polyglot Persistence and the Decision](Module06b/README.md),
   [Reflection 6b](Reflections/ref06b.md)
+- Module 7: Final Project MachineX ([team repository](https://github.com/Emannual20/Databases-Final-Project-Repository/tree/main), [project ticket](Module06b/project-ticket.md)),
+  [Reflection 7](Reflections/ref07.md)
 
 ## Miscellaneous
 
