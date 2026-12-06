@@ -13,7 +13,7 @@ No personal PostgreSQL session or instructor demonstration is recorded here. The
 | Exercise | Actual context/output | Observation and interpretation |
 |---|---|---|
 | Assigned query | Not recorded: no course-server session or query output is present. | Unavailable without the actual course exercise. |
-| Two-writer activity | Not recorded: no client/wait/final-state observation is present. | Unavailable without the actual concurrent-writer exercise. |
+| Two-writer activity | Server run not recorded. Measured locally on one SQLite file instead: [`concurrency-results.md`](./concurrency-results.md). | Second writer gets `database is locked` without a busy timeout, waits and succeeds with one; in WAL mode readers are not blocked. |
 | Instructor server stop | Not recorded: no client failure/recovery observation is present. | Unavailable without the instructor demonstration. |
 
 The student's reflection records occasional group clarification and discussion of database choices, but no specific neighboring-pod comparison or feedback about the decision is preserved. The reflection also says AI suggestions were checked against experiment results, SQL, and plans; no particular generated suggestion is identified. Personal engine reasoning is summarized in [`decision-record.md`](./decision-record.md). No PostgreSQL server was configured or contacted by the local scripts.

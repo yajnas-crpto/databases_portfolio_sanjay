@@ -13,6 +13,8 @@ The official Module 6b content is provisional; this implementation follows its l
 - `json-experiment-results.md`, `kv-experiment-results.md` — locally measured output and interpretation.
 - `server_comparison.md` — manual PostgreSQL instructions and placeholders; no university connection is attempted by code.
 - `theory.md`, `decision-record.md` — practical theory and provisional choices grounded in the experiments.
+- `concurrency_test.py`, `concurrency-results.md` — two writers on one SQLite file: `database is locked` without a busy timeout, waiting with one, and WAL readers not blocked by a writer (Task 1, The Boundary).
+- `project-ticket.md` — the project ticket (person, problem, first query, data source) that became the team's MachineX final project.
 - `results/` — actual generated plans, JSON/CSV measurements, and verification output.
 
 ## Dependencies and commands
@@ -24,6 +26,7 @@ From the repository root:
 ```powershell
 .\.venv\Scripts\python.exe Module06b\json_bench.py
 .\.venv\Scripts\python.exe Module06b\kv_compare.py
+.\.venv\Scripts\python.exe Module06b\concurrency_test.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_module06b.py" -v
 ```
 
@@ -31,4 +34,4 @@ The JSON script rebuilds only its generated `polyglot.db`, using a temporary dat
 
 ## Personal, group, and instructor evidence
 
-The student's workload choice and learning assessment are documented in `decision-record.md` and `Reflections/ref06b.md`. No specific peer feedback is preserved. The actual PostgreSQL query, two-writer, and instructor server-stop observations are unavailable because no course server session or demonstration was recorded; technical expectations are kept separate from observed results.
+The student's workload choice and learning assessment are documented in `decision-record.md` and `Reflections/ref06b.md`. No specific peer feedback is preserved. The PostgreSQL query and instructor server-stop observations are unavailable because no course server session was recorded. The two-writer behaviour was measured locally on SQLite instead; see [`concurrency-results.md`](./concurrency-results.md).
