@@ -1,6 +1,6 @@
 # Module 6b — Task 1 (The Boundary): two writers on one SQLite file
 
-I did not connect to the course PostgreSQL server, so I measured the embedded side of the boundary locally: what happens when two connections try to write to the **same SQLite file** at the same time.
+On the course PostgreSQL server I ran the two-writer `UPDATE` through pgweb (see [`server_comparison.md`](./server_comparison.md)). Here I measured the embedded side of the boundary locally: what happens when two connections try to write to the **same SQLite file** at the same time.
 
 - Script: [`concurrency_test.py`](./concurrency_test.py) (standard library only, temporary database)
 - Raw output: [`results/concurrency-results.json`](./results/concurrency-results.json) (Python/SQLite versions and platform of the run are recorded in the file)

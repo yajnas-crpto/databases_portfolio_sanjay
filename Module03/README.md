@@ -41,5 +41,19 @@ The demonstration code contrasts a string-built query with a bound-parameter que
 I rewrote a standard `GROUP BY` report using both a Correlated Subquery and a modern Window Function (`OVER (PARTITION BY ...)`).
 * **Evidence:** [window-stretcher.sql](./window-stretcher.sql)
 
+## 📸 Screenshots
+
+**Plan safari on `legacy.db`:** with `ix_job_tech` the equality filter becomes `SEARCH maint_job USING INDEX ix_job_tech (technician=?)`, while `LIKE '%ei%'` still falls back to `SCAN maint_job` (the failed-index case). The screenshot also shows a syntax error I fixed: the `CREATE INDEX` statement was missing its semicolon.
+
+![EXPLAIN QUERY PLAN: SEARCH with ix_job_tech, SCAN for LIKE](./pictures/plan-safari-ix-job-tech.png)
+
+**Setup check:** `warehouse.db` built from `setup.sql` with 60,000 orders and 240,000 order lines.
+
+![warehouse.db row counts](./pictures/warehouse-row-counts.png)
+
+**Injection drill:** the f-string version returns every customer for the payload `' OR '1'='1`, the bound-parameter version returns nothing.
+
+![injection_demo.py output](./pictures/injection-demo-output.png)
+
 ## 🧠 Reflection
 * **Module 3 Logbook Entry:** [Reflection 3](../Reflections/ref03.md)

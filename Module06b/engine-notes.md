@@ -9,5 +9,5 @@
 ## Concurrency and server comparison
 
 - **Two writers on one SQLite file:** without a busy timeout the second writer fails with `database is locked`; with a 5 s timeout it waits about 0.5 s and then commits; in WAL mode a reader is not blocked by an open write transaction. See [`concurrency-results.md`](./concurrency-results.md).
-- **Server comparison:** I did not connect to the course PostgreSQL server. The differences to a client/server engine (parallel writers, network access, extra failure modes) are summarised in [`server_comparison.md`](./server_comparison.md).
+- **Course PostgreSQL server:** I connected through pgweb (database `pod09`, table `machine`) and ran the two-writer `UPDATE`. When the database was stopped, the query failed with `connection refused` while pgweb kept running ([screenshot](./pictures/pgweb-server-stopped.png)). The full comparison is in [`server_comparison.md`](./server_comparison.md).
 - **Decision:** my engine choice per workload is in [`decision-record.md`](./decision-record.md).

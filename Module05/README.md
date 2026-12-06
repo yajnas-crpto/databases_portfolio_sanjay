@@ -32,3 +32,17 @@ From the repository root in PowerShell:
 This uses the project's Python environment and writes `Module05/normalize-benchmark.db`, which is ignored by Git. It preserves any existing `Module05/normalize.db`. To rerun measurements without rebuilding the database, omit `--setup`.
 
 The recorded local run used Python 3.14.8 and SQLite 3.53.1. Results can vary with SQLite build, operating system, storage, cache state, and background load; the benchmark script prints the environment and raw query samples on each run.
+
+## Screenshots
+
+**Update anomaly on `flat5`:** changing the site for `cnc-01` has to touch three rows; the duplicated site values show why the flat table is fragile.
+
+![Update anomaly on flat5](./pictures/update-anomaly-flat5.png)
+
+**Setup check:** 200,000 flat rows, 200,000 rows in `job_part` after normalisation, 10 distinct parts.
+
+![normalize.db row counts](./pictures/setup-row-counts.png)
+
+**First storage check with `dbstat`:** my first manual comparison counted the tables only (normalised 4,132,864 bytes vs. 11,087,872 bytes for `report_jobpart`). The final numbers in [task5-price.md](./task5-price.md) also include the indexes.
+
+![First dbstat storage comparison](./pictures/dbstat-first-check.png)

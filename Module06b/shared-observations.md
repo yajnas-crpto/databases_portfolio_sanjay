@@ -30,7 +30,7 @@ An exact-key store is simple when the application gets and sets whole values by 
 - **CAP** concerns distributed systems during a network partition: a system cannot guarantee both linearizable consistency and a response to every request on all sides of the partition. It is not a blanket rule that every database permanently chooses two of three, and an embedded local database is not a distributed replica system.
 - **Embedded engines** avoid a network hop and separate server operations but place file access and application responsibilities on the local host. **Client/server engines** can coordinate multiple clients and centralize roles, but add network, authentication, service availability, and administration dependencies.
 
-I did not connect to the course PostgreSQL server. The two-writer behaviour of SQLite was measured locally ([`concurrency-results.md`](./concurrency-results.md)), and the comparison with a server is in [`server_comparison.md`](./server_comparison.md).
+On the course PostgreSQL server (pgweb, `pod09`) I ran the two-writer `UPDATE`; when the database was stopped, the query failed with `connection refused` while pgweb kept running. The two-writer behaviour of SQLite was measured locally ([`concurrency-results.md`](./concurrency-results.md)), and the full comparison is in [`server_comparison.md`](./server_comparison.md).
 
 ## Summary for the pod
 

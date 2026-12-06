@@ -31,5 +31,15 @@ I repaired the schema and expressed the corrected constraints using Pydantic (fo
 I completed the Model Inheritance stretcher (evaluating single-table vs. joined-table inheritance) and adapted my found ER diagrams into fully functioning Mermaid code blocks.
 * **Evidence:** Documented inside [er-audit.md](./er-audit.md) and [study-log.md](./study-log.md).
 
+## 📸 Screenshots
+
+**Integrity defects in `er-audit.md`:** the five defect queries with their results and production impact, below the reconstructed ER diagram.
+
+![ER audit with the five integrity defects](./pictures/er-audit-integrity-defects.png)
+
+**Error I fixed:** GitHub could not render my first Mermaid ER diagram because of a stray `}` after the relationship label (`"registers"}`). After removing it, the diagram in [mermaid-lab.md](./mermaid-lab.md) renders.
+
+![Mermaid parse error before the fix](./pictures/mermaid-render-error.png)
+
 ## 🧠 Reflection
 * **Module 2 Logbook Entry:** [Reflection 2](../Reflections/ref02.md)

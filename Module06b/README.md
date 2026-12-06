@@ -34,4 +34,10 @@ The JSON script rebuilds only its generated `polyglot.db`, using a temporary dat
 
 ## Decision and reflection
 
-My workload decision is in [`decision-record.md`](./decision-record.md) and my reflection in [`Reflections/ref06b.md`](../Reflections/ref06b.md). I did not connect to the course PostgreSQL server; the two-writer behaviour was measured locally on SQLite instead, see [`concurrency-results.md`](./concurrency-results.md).
+My workload decision is in [`decision-record.md`](./decision-record.md) and my reflection in [`Reflections/ref06b.md`](../Reflections/ref06b.md). On the course PostgreSQL server I ran the two-writer `UPDATE` and saw the query fail when the database was stopped (screenshot below, details in [`server_comparison.md`](./server_comparison.md)). The SQLite side of the two-writer test is in [`concurrency-results.md`](./concurrency-results.md).
+
+## Screenshot
+
+**Course PostgreSQL server (pgweb, database `pod09`):** the shared `machine` table and the two-writer statement `UPDATE machine SET parts_produced = parts_produced + 1 WHERE machine_id = 1;`. After the database was stopped, every query failed with `dial tcp 127.0.0.1:5432: connect: connection refused`, even though pgweb itself was still running.
+
+![pgweb after the server was stopped](./pictures/pgweb-server-stopped.png)
