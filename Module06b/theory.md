@@ -39,10 +39,10 @@ The `device.meta` column is flexible about vendor-specific attributes, but the d
 
 A key-value store fits when the application primarily gets and sets whole values by exact key. `shelve` demonstrates this simple interface with platform-dependent storage. SQL offers tables, constraints, grouping, joins, and declarative filtering across records. The session experiment demonstrates one cross-session aggregate SQLite can express directly, then compares the cost and storage of the chosen implementations rather than declaring a universal winner.
 
-## Student interpretation
+## My interpretation
 
 The experiments strengthened my understanding that a database should be chosen for its access pattern: the JSON experiment showed how SQLite can validate and query optional metadata, while the key-value comparison showed the trade-off between exact-key reads, writes, and relational querying. The Module 6a results also helped me distinguish analytical scans from transactional operations. I still want more practical experience with concurrent access and server-based databases, as recorded in [`Reflections/ref06b.md`](../Reflections/ref06b.md).
 
-### General synthesis for review
+### Summary
 
-The experiments illustrate separate design axes. SQLite's constraints and transaction model support reliable local operational records; DuckDB and Parquet support large analytical scans; SQLite JSON allows optional metadata while a validity check and expression indexes preserve selected guarantees; and a key-value API can simplify exact-key access while limiting relational queries. A client/server database adds central multi-client coordination and role management, alongside network and service-availability dependencies. These are technical learning points from the documented material, not claims about an unrecorded personal PostgreSQL observation.
+The experiments illustrate separate design axes. SQLite's constraints and transaction model support reliable local operational records; DuckDB and Parquet support large analytical scans; SQLite JSON allows optional metadata while a validity check and expression indexes preserve selected guarantees; and a key-value API can simplify exact-key access while limiting relational queries. A client/server database adds central multi-client coordination and role management, alongside network and service-availability dependencies.

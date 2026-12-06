@@ -34,8 +34,8 @@ These local measurements illustrate why the fastest analytical scan does not aut
 
 ## Shared technical interpretation
 
-The recorded evidence supports keeping authoritative updates and small transactional/point operations in SQLite, while considering DuckDB over Parquet for repeated large analytical scans. This is a proposed workload-based interpretation, not a claim about any individual student's preference. A Parquet copy introduces refresh work and a freshness boundary: export a consistent source snapshot, build and validate a replacement, publish only after validation succeeds, and keep the last known-good copy if refresh fails. Report snapshot and last-success timestamps and agree how old a report may be before it is rejected or marked stale.
+The recorded evidence supports keeping authoritative updates and small transactional/point operations in SQLite, while considering DuckDB over Parquet for repeated large analytical scans. A Parquet copy introduces refresh work and a freshness boundary: export a consistent source snapshot, build and validate a replacement, publish only after validation succeeds, and keep the last known-good copy if refresh fails. Report snapshot and last-success timestamps and agree how old a report may be before it is rejected or marked stale.
 
-## Individual review template
+## My conclusion
 
-The student's reflection supports using SQLite for transactional operations and DuckDB/Parquet for analytical reporting when refresh and freshness costs are acceptable. It records shared pod work and occasional help but no specific peer comment or changed decision. The measured query and boundary comparisons above are the evidence supporting this workload split.
+I use SQLite for transactional operations and DuckDB/Parquet for analytical reporting when the refresh and freshness costs are acceptable. The measured query and boundary comparisons above are the evidence for this split.

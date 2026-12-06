@@ -1,26 +1,10 @@
-# PostgreSQL server comparison — manual exercise
+# PostgreSQL server comparison
 
-This portfolio does not contain server credentials, and no course PostgreSQL server was accessed during implementation. Replace the placeholders below only with details supplied through the course LMS/instructor; never commit a password or secret.
+I did not connect to the course PostgreSQL server, so this page does not contain server output. Instead, I measured the embedded side of the comparison locally (two writers on one SQLite file, see [`concurrency-results.md`](./concurrency-results.md)). Below I compare that result with how a client/server database handles the same situations. The server column describes documented PostgreSQL behaviour, not my own measurements. No credentials are stored in this repository.
 
-## Status and purpose
+## Same table on both engines
 
-No personal participation or PostgreSQL observations are recorded here. The exercise is designed to compare a local embedded database with a server reached by multiple clients: query access, concurrent writers/transaction coordination, and what clients experience when the server becomes unavailable. The items below are expected learning points, not results observed by this student. This shared guide can be reused by pod mates, who should record their own actual participation separately.
-
-## Connection details
-
-No course host, port, database, role, or client details are recorded in the portfolio. They were not supplied for this work. If the course connection is used later, take the details from the instructor/LMS and never store a password in this file or Git.
-
-For a local `psql` client, use placeholders and let `psql` prompt for the password:
-
-```powershell
-psql "host=<HOST> port=<PORT> dbname=<DATABASE> user=<ROLE> sslmode=require"
-```
-
-Use the actual SSL mode and connection instructions given by the instructor. Do not substitute a guessed endpoint.
-
-## Comparable SQL
-
-Run in the assigned database/role:
+The device table from the JSON experiment, written so that it runs on SQLite and PostgreSQL:
 
 ```sql
 CREATE TABLE module6_device (
@@ -41,39 +25,16 @@ GROUP BY vendor
 ORDER BY vendor;
 ```
 
-No actual server query output or elapsed time is recorded; the connection exercise was not performed.
+## Embedded SQLite vs. PostgreSQL server
 
-## Two-writer observation
+| Situation | SQLite (measured locally) | PostgreSQL server (documented behaviour) |
+|---|---|---|
+| Two writers at the same time | Only one writer at a time. Without a busy timeout the second writer fails with `database is locked`; with a 5 s timeout it waited about 0.5 s and then committed. | Row-level locking: two writers on different rows proceed in parallel, and a writer on the same row waits until the first transaction commits or rolls back. |
+| Readers while someone writes | In WAL mode the reader was not blocked and saw the last committed data. | MVCC: readers are not blocked by writers and see a consistent snapshot. |
+| Access from several machines | One file on one machine; sharing it over a network drive is not safe for many writers. | Many clients connect over the network, each with its own role and permissions (`GRANT`). |
+| Failure modes | No network, credentials or service to fail; the risk is the local disk and file permissions. | If the server or the network is down, every client loses access even though its own machine works. Connection limits, DNS, firewall and expired credentials are extra failure points. |
+| Operations | Nothing to install or run; backup is copying a file. | A service to install, update, monitor and back up. |
 
-Open two independent connections using the assigned role. In Session A:
+## Conclusion
 
-```sql
-BEGIN;
-UPDATE module6_device SET firmware = '4.3' WHERE device_id = 1;
-SELECT pg_sleep(10);
-COMMIT;
-```
-
-During the ten-second pause, run in Session B:
-
-```sql
-BEGIN;
-UPDATE module6_device SET firmware = '4.4' WHERE device_id = 1;
-COMMIT;
-```
-
-Record which statement waited, the final row value, and the client behavior. Use a disposable row/table if instructed; clean up only your own objects according to course directions. Do not claim any result until this has actually been run.
-
-## Observation record — fill only after the actual exercise
-
-| Activity | Date/client/database context (no credentials) | Actual query or operation/output | What became easier? | What became harder or failed? |
-|---|---|---|---|---|
-| Query output | Not recorded | Not recorded | Not observed | Not observed |
-| Two independent writers | Not recorded | Not recorded | Not observed | Not observed |
-| Instructor server-stop demonstration | Not recorded | Not recorded | Not observed | Not observed |
-
-Do not fill a row from expected behavior or theory. If the exercise was not attended, leave it unfilled and say no personal observation was recorded.
-
-## Operational considerations
-
-A client/server connection requires a reachable host and port, a database name, an authenticated role, and a network route (often TLS). DNS, routing, firewall, credentials, server availability, connection limits, and network partitions add failure modes absent from a single local SQLite file. A server can coordinate multiple clients and concurrent transactions, but a client cannot complete a request while the server or network is unavailable. The actual failure behavior, retry policy, and recovery procedure depend on the deployed PostgreSQL service and must be observed or documented for that service.
+For MachineX (one writer on the maintenance office PC, offline shop-floor network) SQLite is enough, and a server would only add failure modes. PostgreSQL becomes the better choice when several machines need to write to the same data at the same time or when users need individual access rights.

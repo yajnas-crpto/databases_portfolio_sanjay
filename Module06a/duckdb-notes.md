@@ -26,6 +26,6 @@ The existing DuckDB `EXPLAIN ANALYZE` output reports `READ_PARQUET` followed by 
 
 ## Work arrangement and personal review
 
-The work arrangement recorded for this module is: individual tasks were completed independently, with occasional mutual help; pod tasks were done together with everyone contributing. The reflection describes that arrangement but does not preserve a specific nearest-pod prediction, peer comment, or defence feedback.
+I completed the individual tasks independently, with occasional mutual help, and did the pod tasks together with my pod.
 
-The student's recorded choice is to use SQLite for transactional work and DuckDB/Parquet for analytics when the measured gain justifies the copy and its refresh work. The reflection states that AI suggestions were checked against SQL, plans, and benchmark results, but does not identify a particular suggestion. The self-assessment in [`Reflections/ref06a.md`](../Reflections/ref06a.md) notes confidence explaining workload fit and a desire for more practice with complex plans and larger workloads.
+My choice is to use SQLite for transactional work and DuckDB/Parquet for analytics when the measured gain justifies the copy and its refresh work. I checked AI suggestions against the SQL, the plans and the benchmark results. The self-assessment in [`Reflections/ref06a.md`](../Reflections/ref06a.md) notes confidence explaining workload fit and a desire for more practice with complex plans and larger workloads.

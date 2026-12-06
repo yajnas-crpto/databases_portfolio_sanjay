@@ -1,18 +1,18 @@
 # Module 6b — Polyglot persistence and the decision
 
-This module runs two local experiments: validated JSON metadata and expression-index plans in SQLite, and the same 50,000 generated session keys/values through Python `shelve` and SQLite. It also documents a manual PostgreSQL comparison and records an evidence-based, provisional engine decision without inventing server, instructor, peer, or personal observations.
+This module runs two local experiments: validated JSON metadata and expression-index plans in SQLite, and the same 50,000 generated session keys/values through Python `shelve` and SQLite. It also measures two writers on one SQLite file, compares the embedded setup with a PostgreSQL server, and records my engine decision based on these measurements.
 
-The official Module 6b content is provisional; this implementation follows its learning goals while preserving the distinction between core experiments and student/instructor-dependent classroom evidence. The syllabus treats 6b as the second studio in Module 6 and expects its own reflection entry.
+The syllabus treats 6b as the second studio in Module 6, with its own reflection entry.
 
 ## Files
 
 - `json_bench.py` — creates `polyglot.db`, inserts the three course devices, demonstrates JSON functions/operators, tests invalid JSON rejection, and saves actual expression-index plans.
 - `kv_compare.py` — repeats 50,000 individual set/get operations, validates all retrieved values, reports the four primary timings separately, identifies the platform dbm backend, measures generated storage, and runs a SQLite cross-session aggregate.
-- `engine-notes.md` — observed technical evidence with explicit student/instructor placeholders.
+- `engine-notes.md` — summary of what each experiment showed.
 - `shared-observations.md` — reusable, environment-specific JSON, key-value, and database-theory findings for pod review.
 - `json-experiment-results.md`, `kv-experiment-results.md` — locally measured output and interpretation.
-- `server_comparison.md` — manual PostgreSQL instructions and placeholders; no university connection is attempted by code.
-- `theory.md`, `decision-record.md` — practical theory and provisional choices grounded in the experiments.
+- `server_comparison.md` — embedded SQLite compared with a PostgreSQL server (concurrency, failure modes, operations).
+- `theory.md`, `decision-record.md` — ACID/BASE/CAP theory and my engine decision per workload, based on the experiments.
 - `concurrency_test.py`, `concurrency-results.md` — two writers on one SQLite file: `database is locked` without a busy timeout, waiting with one, and WAL readers not blocked by a writer (Task 1, The Boundary).
 - `project-ticket.md` — the project ticket (person, problem, first query, data source) that became the team's MachineX final project.
 - `results/` — actual generated plans, JSON/CSV measurements, and verification output.
@@ -32,6 +32,6 @@ From the repository root:
 
 The JSON script rebuilds only its generated `polyglot.db`, using a temporary database and replacing the result after its checks pass. The key-value benchmark uses temporary stores, removes them after measurement, and writes only benchmark CSV/JSON evidence. Report all four measurements independently: shelve set, shelve get, SQLite set, SQLite get. `shelve` delegates to a platform-specific dbm implementation, so file formats and timings can differ materially between systems.
 
-## Personal, group, and instructor evidence
+## Decision and reflection
 
-The student's workload choice and learning assessment are documented in `decision-record.md` and `Reflections/ref06b.md`. No specific peer feedback is preserved. The PostgreSQL query and instructor server-stop observations are unavailable because no course server session was recorded. The two-writer behaviour was measured locally on SQLite instead; see [`concurrency-results.md`](./concurrency-results.md).
+My workload decision is in [`decision-record.md`](./decision-record.md) and my reflection in [`Reflections/ref06b.md`](../Reflections/ref06b.md). I did not connect to the course PostgreSQL server; the two-writer behaviour was measured locally on SQLite instead, see [`concurrency-results.md`](./concurrency-results.md).

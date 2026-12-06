@@ -2,7 +2,7 @@
 
 This module reuses `Module05/normalize.db`, expands its 200,000-row `report_jobpart` relation across ten 91-day shifts, exports an original-size CSV, and produces equivalent two-million-row SQLite and Parquet analytical inputs. It measures dashboard and monthly workloads in SQLite and DuckDB, records actual plans, measures the transactional boundary, and produces the zstd compression evidence required by the core homework.
 
-The official Module 6a specification marks its draft boundary as provisional. This implementation follows its stated learning goals and distinguishes core work from optional S1–S3 stretchers and the optional intense `refresh.py` track. The separately clarified zstd homework is treated as core. The syllabus counts Modules 6a and 6b together for Module 6’s core points and expects a reflection for each studio.
+This implementation follows the module's learning goals and distinguishes core work from the optional S1–S3 stretchers and the optional intense `refresh.py` track. The separately clarified zstd homework is treated as core. The syllabus counts Modules 6a and 6b together for Module 6’s core points and expects a reflection for each studio.
 
 ## Files
 
@@ -11,8 +11,8 @@ The official Module 6a specification marks its draft boundary as provisional. Th
 - `race.py` — verifies and benchmarks equivalent dashboard and monthly queries with warm-ups, seven interleaved runs by default, medians, min/max, and speedup ratios.
 - `explain.py` — saves DuckDB `EXPLAIN ANALYZE` for the same dashboard and monthly SQL templates used by `race.py`.
 - `boundary.py` — compares single-row inserts, batched/repeated inserts, point lookups, and a small selective query in isolated in-memory databases.
-- `duckdb-notes.md`, `decision.md` — technical notes and a measured engineering memo with the student's workload choice. Specific peer feedback is not recorded.
-- `shared-observations.md` — reusable account of the recorded measurements, plans, workload interpretation, and per-student review prompts.
+- `duckdb-notes.md`, `decision.md` — technical notes and my memo with the workload decision, based on the measurements.
+- `shared-observations.md` — summary of the measurements, plans and workload interpretation, shared with my pod.
 - `benchmark-results/` — machine-specific JSON/CSV measurements, plans, and validation outputs.
 
 ## Dependencies

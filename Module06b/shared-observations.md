@@ -30,8 +30,8 @@ An exact-key store is simple when the application gets and sets whole values by 
 - **CAP** concerns distributed systems during a network partition: a system cannot guarantee both linearizable consistency and a response to every request on all sides of the partition. It is not a blanket rule that every database permanently chooses two of three, and an embedded local database is not a distributed replica system.
 - **Embedded engines** avoid a network hop and separate server operations but place file access and application responsibilities on the local host. **Client/server engines** can coordinate multiple clients and centralize roles, but add network, authentication, service availability, and administration dependencies.
 
-The course PostgreSQL exercise is intended to make multi-client coordination and server/network availability concrete. No personal PostgreSQL connection, two-writer result, or instructor server-stop observation is recorded in this portfolio; add only each student's actual observations to [`server_comparison.md`](./server_comparison.md).
+I did not connect to the course PostgreSQL server. The two-writer behaviour of SQLite was measured locally ([`concurrency-results.md`](./concurrency-results.md)), and the comparison with a server is in [`server_comparison.md`](./server_comparison.md).
 
-## Pod mate review
+## Summary for the pod
 
-The student's reflection says the JSON, key-value, and theory exercises helped explain why database choice depends on workload. A reasonable choice from the saved results is SQLite when session writes and relational queries matter, and `shelve` when exact-key reads dominate; the JSON experiment also shows where validation and expression-index matching matter. The reflection records group learning, but no specific peer feedback or changed decision is preserved.
+The JSON, key-value and theory exercises show that database choice depends on the workload. From the saved results: SQLite when session writes and relational queries matter, and `shelve` when exact-key reads dominate. The JSON experiment also shows why validation and exact expression matching for indexes matter.
