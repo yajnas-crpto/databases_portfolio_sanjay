@@ -11,3 +11,6 @@ __pycache__/
 
 # Regenerable Module 1 telemetry export (generator: Module01/generate_telemetry.py)
 /Module01/telemetry.csv
+
+# Module 6b key-value session stores (regenerable by Module06b/kv_compare.py)
+/Module06b/sessions*
