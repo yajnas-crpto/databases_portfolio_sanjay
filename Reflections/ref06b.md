@@ -32,7 +32,17 @@
 - **Help given:** I helped other members when they needed clarification and shared my understanding of the technical exercises.
 - **Contributions:** I worked on the SQLite JSON experiment, inspected query plans, compared `shelve` and SQLite using 50,000 sessions, and considered how different database technologies could be selected for different workloads.
 
+### Engineering Decision Log
+
+| Decision | Alternatives considered | Evidence / reason |
+|---|---|---|
+| Vendor metadata as JSON in SQLite with `CHECK(json_valid(meta))` and an expression index | A separate document database, or a fixed column per optional field | Invalid JSON was rejected. `json_extract(meta, '$.vendor') = ?` used `SEARCH device USING INDEX ix_device_vendor`, while the `->>` shorthand on the same path fell back to `SCAN device`, because the index only matches the exact expression it was built on. See [`json-query-plans.txt`](../Module06b/results/json-query-plans.txt). |
+| Session state in SQLite when writes and relational queries matter; `shelve` only for read-heavy exact-key access | Use one store for everything | With 50,000 keys: shelve set/get 39.70 s / 0.69 s, SQLite set/get 0.22 s / 3.69 s. SQLite can also answer the cross-session `GROUP BY` that `shelve` cannot. |
+| One local writer per SQLite file, with a busy timeout and WAL mode | A PostgreSQL server for MachineX | Without a timeout the second writer failed with `database is locked`; with a 5 s timeout it waited about 0.5 s and succeeded, and in WAL mode readers were not blocked. One writer on the maintenance PC does not need a server. See [`concurrency-results.md`](../Module06b/concurrency-results.md). |
+| If only one engine is allowed: SQLite | DuckDB only | SQLite keeps transactions, constraints and ingestion. Reports would be slower, but there is no second copy to refresh. |
+
 ### AI Assistance & Learning Assessment
 
+- **Verification question:** *Am I comparing like with like?* The key-value test used the same 50,000 keys and validated every value read back, but SQLite wrote in one transaction while `shelve` used individual assignments, so I treat the write gap as specific to this setup. The `->>` vs `json_extract` plan difference was confirmed from the saved plan output, not from an explanation.
 - **AI verification:** I used AI assistance to understand the database concepts and compare different storage approaches. I checked the suggestions against the actual experiment results, SQL queries and query plans instead of relying only on the generated explanations.
 - **Self-assessment:** I can now explain the differences between relational databases, JSON storage and key-value storage, and I understand why database selection depends on the workload. I can also explain the basic ideas behind ACID, BASE and CAP. I would still like more practical experience with concurrent database access and server-based database systems.

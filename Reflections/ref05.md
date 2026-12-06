@@ -26,7 +26,18 @@
 - **Help received:** Discussing the normalization and denormalization tasks with the group helped me understand the different design choices and their trade-offs.
 - **Help given:** We supported the new members as they joined the pod and helped each other understand the module tasks.
 - **Contributions:** I worked on creating the flat dataset, organizing the data into related tables, and comparing the normalized and denormalized approaches.
+
+### Engineering Decision Log
+
+| Decision | Alternatives considered | Evidence / reason |
+|---|---|---|
+| Keep the transactional source in 3NF (`machine`, `part`, `job`, `job_part`) | Run everything on the flat / reporting table | A site change touched 1 row in 3NF versus 4,000 rows in `report_jobpart` (median 0.998 ms vs 8.028 ms). The reporting design used about 72.6% more storage (8,155,136 vs 14,077,952 bytes). |
+| Add a reporting snapshot only if dashboard latency justifies it | No reporting table at all | The reporting query was faster (median 98.508 ms vs 124.415 ms, same 350 rows), but the gain is modest, so it has to be weighed against storage and refresh cost. See [`memo.md`](../Module05/memo.md). |
+| Do not rely on `ix_report_machine` for the full aggregation | Keep the index by default | The median was 98.508 ms with the index and 89.405 ms without it, so the index did not help this query. |
+| Refresh the snapshot in one transaction about every 30 s, and keep the old snapshot if validation fails | Update the report rows in place | Readers never see a half-replaced report, and a failed refresh leaves the last good copy in service. |
+
 ### AI Verification and Self-Assessment
 
+- **Verification question:** *Do both designs return the same answer before I compare their speed?* `benchmark.py` checks that both dashboard queries return the same 350 rows, that `PRAGMA foreign_key_check` returns 0 rows and that `PRAGMA integrity_check` returns `ok` before any timing counts.
 - **AI verification:** The saved Module 5 work does not identify a specific AI-generated suggestion or a check against the schema or benchmark, so I cannot describe a particular AI verification event. The technical conclusions in this reflection are supported by the documented dependency analysis, queries, plans, and measured results.
 - **Self-assessment:** I can identify `(job_id, part_no)` as the candidate key for the job-part relation and explain how the partial and transitive dependencies motivate the normalized design. The benchmark helped me compare its repeated dashboard reads and single-row updates with the reporting table's query speed, larger storage use, and wider update. I understand why the reporting table can help a read-heavy workload while adding maintenance cost. I would like more practice deciding when that trade-off is worthwhile for a real workload.
