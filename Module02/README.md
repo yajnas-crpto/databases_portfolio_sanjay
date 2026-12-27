@@ -12,10 +12,10 @@ This module covers the *Conceptual Database Design* and *requirements analysis* 
 
 ## 📝 Task Execution & Evidence
 
-*Note: I executed the core tasks for this module independently, but synced asynchronously with my Task Pod to compare findings and establish our agreed learnings.*
+*Note: I executed the core tasks for this module independently, but synced asynchronously with my Task Pod to compare findings.*
 
 ### Pod Study & Conceptual Modeling (Tasks A, B, C)
-My research on ER models, natural vs. surrogate keys, my four drawn cardinality examples, and the agreed learning bullet points from my pod sync are documented in my study log.
+My research on ER models and natural vs. surrogate keys, my LLM questions and the two best ER sketches I found are documented in my study log.
 * **Evidence:** [study-log.md](./study-log.md)
 
 ### Legacy Schema Audit & Integrity Defects (Tasks 1 & 2)

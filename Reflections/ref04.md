@@ -43,7 +43,6 @@
 | `INSERT ... ON CONFLICT(sensor_id, ts) DO UPDATE` for ingestion | Plain `INSERT` (duplicates) or `INSERT OR IGNORE` | A replay kept 4 readings and 1 alarm, so the data is idempotent. However, the audit table grew from 1 to 7 rows because each replay counts as an update. Next time I would add `WHERE excluded.value IS NOT reading.value` to the upsert so unchanged rows do not create audit noise. See [`task2-ingest.md`](../Module04/task2-ingest.md). |
 | Read-only access through `mode=ro` and file permissions | Server roles and `GRANT` | There is no server on the edge device. This is fine for one machine with one owner, but not for a multi-tenant web app that needs per-user rights. |
 
-### AI Verification and Self-Assessment
+### AI Verification
 
 - **Verification question:** *What result would prove the claim wrong?* For "UPSERT makes ingestion idempotent" I replayed the CSV twice on a copy of `edge.db`. The reading count stayed at 4, but the audit table grew from 1 to 7, so the precise claim is "idempotent for the readings, not side-effect-free while the audit trigger is enabled".
-- **Self-assessment:** The constraint and ingestion evidence shows that I can explain why `CHECK`, `STRICT`, keys, and foreign keys protect different rules, and why `UPSERT` prevents duplicate reading contents on replay. The trigger outputs helped me understand the alarm and audit side effects, while the timing comparison showed that trigger work has a measurable cost for this workload. I can explain connection-level read-only access and the difference between that and server roles. The exact Windows ACL transcript was not recoverable in the current environment, so I would need to repeat that part in the intended environment before claiming its command-level proof.

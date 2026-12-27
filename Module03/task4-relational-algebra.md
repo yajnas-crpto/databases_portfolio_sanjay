@@ -41,4 +41,4 @@ Both forms select the same 2025 order range, use the same join keys, compute eac
 
 ## Relationship to the saved plan
 
-The saved plan in `task1-profiling.md` records scans of `customer` and `orders`, an automatic covering-index search of `order_line` by `order_id`, and an integer-primary-key search of `product`. It also records temporary B-trees for grouping and ordering. These operators are a physical execution strategy for the logical selection, joins, grouping, and sort above. This explanation refers to the saved plan; no query was rerun for this write-up.
+The saved plan in `task1-profiling.md` scans `order_line` and then finds the matching order, customer and product through their integer primary keys. Temporary B-trees are used for grouping, the distinct count and ordering. So SQLite starts with the biggest table, although the SQL starts with `customer`. The result is the same, because the order of the joins does not change the answer.

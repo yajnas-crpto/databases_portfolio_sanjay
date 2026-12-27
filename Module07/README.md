@@ -3,6 +3,8 @@
 - **Team repository:** [Databases-Final-Project-Repository](https://github.com/Emannual20/Databases-Final-Project-Repository/tree/main) (project folder `MachineX-schema/`)
 - **My role:** schema architect and Pod A lead (`schema.sql`, its tests and the schema documentation)
 - **Project ticket:** [Module06b/project-ticket.md](../Module06b/project-ticket.md)
+- **ER diagram:** [docs/er-diagram.md](https://github.com/Emannual20/Databases-Final-Project-Repository/blob/main/MachineX-schema/docs/er-diagram.md) (final version with 17 tables)
+- **Presented:** project fair, 17 December 2026 (technical part)
 - **Reflection:** [Reflection 7](../Reflections/ref07.md)
 
 ## Screenshots
@@ -11,7 +13,7 @@
 
 ![Foreign key rejection in machinex.db](./pictures/machinex-foreign-key-rejected.png)
 
-**Schema tests:** the 55 schema tests pass and `schema.sql` builds a fresh `machinex.db` with all tables.
+**Schema tests:** this screenshot is from version 2 of the schema. The 55 schema tests pass and `schema.sql` builds a fresh `machinex.db` with all tables.
 
 ![55 schema tests pass](./pictures/machinex-schema-tests-pass.png)
 

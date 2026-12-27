@@ -1,4 +1,4 @@
-    # Module 3 — LLM-Assisted SQL & Query Profiling
+# Module 3 — LLM-Assisted SQL & Query Profiling
 
 This module covers advanced DQL queries, query profiling, and relational algebra. The saved SQL and plans document query behavior; performance claims require raw measurements and equivalent results.
 
@@ -9,7 +9,7 @@ This module covers advanced DQL queries, query profiling, and relational algebra
 4. Generate a query with an **[LLM, then verify it](./task1-profiling.md)**: correctness, performance, and edge cases.
 5. **[Prevent SQL injection](./injection_demo.py)** with bound parameters and demonstrate why string concatenation is exploitable.
 
-The course's pod Tasks A–C and the individual studio Tasks 1–4 are different evidence. [`sql-notes.md`](./sql-notes.md) contains shared pod notes; [`task4-relational-algebra.md`](./task4-relational-algebra.md) is the individual algebra explanation. One saved plan claim in the pod notes has an unidentified database and conflicts with the documented schemas, as explained in that file.
+The course's pod Tasks A–C and the individual studio Tasks 1–4 are different evidence. [`sql-notes.md`](./sql-notes.md) contains shared pod notes; [`task4-relational-algebra.md`](./task4-relational-algebra.md) is the individual algebra explanation. One plan in the pod notes does not fit my database, see the correction in that file.
 
 ## 📝 Task Execution & Evidence
 

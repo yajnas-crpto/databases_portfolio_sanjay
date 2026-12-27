@@ -40,8 +40,7 @@
 | zstd compression for the Parquet copy | Default Snappy | 1,367,276 vs 2,323,412 bytes (41.15% smaller). Query medians (22.9 vs 24.8 ms) had overlapping ranges, so I chose zstd for storage, not for speed. |
 | Rebuild beside the published copy, validate, then swap; keep the last known-good file on failure | Overwrite the Parquet file directly | A failed export must never publish partial data to the report. |
 
-### AI Assistance & Learning Assessment
+### AI Verification
 
 - **Verification question:** *Is this a fair comparison?* I only compared queries with equivalent results, interleaved the engines over seven runs, and confirmed with `EXPLAIN ANALYZE` that DuckDB really read all 2,000,000 rows (`READ_PARQUET`) and reduced them with `HASH_GROUP_BY`.
 - **AI verification:** I used AI assistance to help understand the database concepts and review technical approaches. I checked the suggestions against the actual SQL queries, execution plans and benchmark results rather than accepting them without verification.
-- **Self-assessment:** I can now explain why SQLite and DuckDB are suited to different workloads, how Parquet and compression support analytical processing, and why execution plans and repeated measurements are important when comparing performance. I still need more practice interpreting complex execution plans and evaluating performance differences across larger workloads.

@@ -10,4 +10,4 @@ I would keep SQLite as the operational source and use DuckDB over validated Parq
 
 I completed the individual tasks independently, with occasional mutual help, and did the pod tasks together with my pod. I used AI to understand the concepts and checked its suggestions against the SQL, the plans and the benchmark results.
 
-The measurements and plans show my progress toward choosing engines by workload, comparing equivalent queries, and considering refresh reliability as part of the design. I still want more practice interpreting complex execution plans and evaluating larger workloads, as noted in [`Reflections/ref06a.md`](../Reflections/ref06a.md).
+The measurements and plans show my progress toward choosing engines by workload, comparing equivalent queries, and considering refresh reliability as part of the design. I still want more practice interpreting complex execution plans and evaluating larger workloads.

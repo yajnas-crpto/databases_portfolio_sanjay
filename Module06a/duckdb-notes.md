@@ -4,7 +4,7 @@
 
 The source is the existing `Module05/normalize.db` `report_jobpart` table, not a regenerated substitute. `prepare.py` verifies its seven expected columns, 200,000 rows, date range, and sum while opening the source read-only. It writes those original rows to CSV and independently uses ten values `k = 0..9` to build SQLite history with `done_on + 91*k days` and `job_id + 1,000,000*k`. `to_parquet.py` reads the original CSV and applies the same ten shifts once. It does not expand the already-expanded history a second time.
 
-The Module 5 source was present and passed read-only integrity checks. `Module05/setup.sql` contains the deterministic 20,000-job × 10-part dataset and normalized/report-table reconstruction; the Module 5 runner documents rebuilding into the separate `normalize-benchmark.db`. That setup was inspected but not rerun, to preserve existing Module 5 artifacts. No fallback dataset was needed.
+The Module 5 database was still there and passed the integrity check, so I did not have to rebuild it. If it is missing, `Module05/setup.sql` creates it again.
 
 The validation JSON files record the actual row counts, date bounds, sums, grouped-result equivalence, sizes, and environment. The two analytical comparisons use identical grouping keys and date conditions. Monthly `job_parts` counts report `report_jobpart` rows, not distinct job IDs.
 
@@ -28,4 +28,4 @@ The existing DuckDB `EXPLAIN ANALYZE` output reports `READ_PARQUET` followed by 
 
 I completed the individual tasks independently, with occasional mutual help, and did the pod tasks together with my pod.
 
-My choice is to use SQLite for transactional work and DuckDB/Parquet for analytics when the measured gain justifies the copy and its refresh work. I checked AI suggestions against the SQL, the plans and the benchmark results. The self-assessment in [`Reflections/ref06a.md`](../Reflections/ref06a.md) notes confidence explaining workload fit and a desire for more practice with complex plans and larger workloads.
+My choice is to use SQLite for transactional work and DuckDB/Parquet for analytics when the measured gain justifies the copy and its refresh work. I checked AI suggestions against the SQL, the plans and the benchmark results.

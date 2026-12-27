@@ -41,8 +41,7 @@
 | One local writer per SQLite file, with a busy timeout and WAL mode | A PostgreSQL server for MachineX | Without a timeout the second writer failed with `database is locked`; with a 5 s timeout it waited about 0.5 s and succeeded, and in WAL mode readers were not blocked. One writer on the maintenance PC does not need a server. See [`concurrency-results.md`](../Module06b/concurrency-results.md). |
 | If only one engine is allowed: SQLite | DuckDB only | SQLite keeps transactions, constraints and ingestion. Reports would be slower, but there is no second copy to refresh. |
 
-### AI Assistance & Learning Assessment
+### AI Verification
 
 - **Verification question:** *Am I comparing like with like?* The key-value test used the same 50,000 keys and validated every value read back, but SQLite wrote in one transaction while `shelve` used individual assignments, so I treat the write gap as specific to this setup. The `->>` vs `json_extract` plan difference was confirmed from the saved plan output, not from an explanation.
 - **AI verification:** I used AI assistance to understand the database concepts and compare different storage approaches. I checked the suggestions against the actual experiment results, SQL queries and query plans instead of relying only on the generated explanations.
-- **Self-assessment:** I can now explain the differences between relational databases, JSON storage and key-value storage, and I understand why database selection depends on the workload. I can also explain the basic ideas behind ACID, BASE and CAP. I would still like more practical experience with concurrent database access and server-based database systems.

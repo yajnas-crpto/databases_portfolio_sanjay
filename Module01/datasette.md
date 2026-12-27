@@ -2,7 +2,7 @@
 
 ## Saved dataset counts
 
-The read-only query against `telemetry.db` returned 57,600 readings for each machine (`cnc-01`, `cnc-02`, and `cnc-03`), 172,800 total; this agrees with the saved screenshots. The database file is 10,526,720 bytes and the generated CSV is 7,776,040 bytes on this workspace.
+The read-only query against `telemetry.db` returned 57,600 readings for each machine (`cnc-01`, `cnc-02`, and `cnc-03`), 172,800 total; this agrees with the saved screenshots. The database file is 10,526,720 bytes and the generated CSV is 7,776,040 bytes on my laptop.
 
 The telemetry generator documents the scenario as one reading every three seconds per machine for two days. `generate_telemetry.py` therefore defines 57,600 readings per machine and 172,800 overall. The generated `telemetry.csv` is a reproducible data artifact; the screenshots and saved query output are the compact portfolio evidence.
 
@@ -10,6 +10,10 @@ The telemetry generator documents the scenario as one reading every three second
 - **Filtered Table View:** `http://127.0.0.1:8001/telemetry/readings?machine__exact=cnc-01`
 - **Faceted View:** `http://127.0.0.1:8001/telemetry/readings?_facet=vib_rms&_facet=machine`
 - **JSON API View:** `http://127.0.0.1:8001/telemetry/readings.json?_size=5`
+
+![Datasette table view](./pictures/datasette-view.png)
+
+![Datasette JSON view](./pictures/datasette-view-json.png)
 
 ### 2. Overview
 Datasette automatically maps URL query parameters to SQL clauses, allowing seamless transitions between HTML web views and structured JSON API responses without requiring custom web server code.

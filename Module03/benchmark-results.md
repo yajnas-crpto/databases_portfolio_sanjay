@@ -28,4 +28,4 @@ The date index changed the plan for this selective equality lookup. Its recorded
 
 `ix_orderline_product` was not used by the dashboard plan, and adding it did not change that plan. The separate control query for a direct product lookup used `product`'s integer primary key; it does not reference `order_line`, so it is not treated as evidence about the secondary index. The benchmark verified complete result equivalence for each query across all four states: four dashboard rows and 111 single-day rows.
 
-The earlier report's approximate 45/38 ms dashboard figures and claimed `SEARCH ol` plan are superseded by this run: the current saved plan shows `SCAN ol` in every index state. This benchmark was not interleaved, so comparisons should be repeated under controlled conditions before making deployment decisions.
+My first notes had other numbers (about 45/38 ms) and a `SEARCH ol` plan. This run did not confirm them: the plan is `SCAN ol` with every index. I ran the index states one after the other, so small differences between them do not mean much.

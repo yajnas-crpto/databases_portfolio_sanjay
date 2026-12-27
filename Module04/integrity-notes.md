@@ -10,7 +10,7 @@
 
 SQLite's ordinary tables use type affinity: a declared type guides conversion, but without constraints the table can still accept values outside the intended domain. In the saved table output, `hot` was stored in the `REAL`-affinity `value` column as text, while numeric-looking `'9000'` was converted and displayed as `9000.0`.
 
-The additional row recorded in the pasted transcript was:
+I also inserted this row:
 
 ```sql
 INSERT INTO t VALUES (0, 'sensor', '9000');
@@ -47,7 +47,7 @@ A valid row was inserted with:
 INSERT INTO t2(sensor_id, metric, value) VALUES (1, 'temp_c', 90);
 ```
 
-The saved table output shows `reading_id = 1`, `sensor_id = 1`, `metric = temp_c`, and `value = 90.0`. The pasted transcript does not show separate single-row results for the invalid metric or text value; do not infer those outputs from the failed three-value statement.
+The saved table output shows `reading_id = 1`, `sensor_id = 1`, `metric = temp_c`, and `value = 90.0`. I tested only the value range here, not a wrong metric or a text value.
 
 ## Task B: Share with another pod
 
@@ -56,8 +56,6 @@ The saved table output shows `reading_id = 1`, `sensor_id = 1`, `metric = temp_c
 **Hardest constraint recorded:** `CHECK` behavior with `NULL`. The pod notes identify this as the hardest constraint to reason about: a `CHECK (value BETWEEN -273.15 AND 5000)` can accept `NULL`, because the condition evaluates to unknown rather than false. Pair it with `NOT NULL` when null values are not allowed.
 
 Other examples discussed were that `UNIQUE (sensor_id, metric)` permits multiple rows containing `NULL` in a key column, and that a `STRICT` integer column may losslessly convert text `'1.0'` to integer `1` while rejecting `1.5`.
-
-**What the other pod reported**
 
 **Agreed points:**
 

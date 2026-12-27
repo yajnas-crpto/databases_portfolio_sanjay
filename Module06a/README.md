@@ -34,8 +34,8 @@ Scripts resolve paths from their own location, so the equivalent Python invocati
 
 Generated source CSV, SQLite databases, and Parquet files are ignored by Git. Benchmark CSV/JSON and plans are intentional portfolio evidence. A benchmark result is specific to the saved environment and run; compare query equivalence, median, range, and plan together rather than treating a speedup as universal.
 
-## Evidence interpretation and outstanding input
+## Evidence interpretation
 
 The pipeline validates source and output row counts, date bounds, total sums, dashboard groups, and month-by-machine aggregates. `EXPLAIN ANALYZE` runs the actual query; the scan and group-by operators should be read from the saved output rather than presumed. `boundary.py` deliberately tests OLTP-style operations where SQLite may be the better fit. The zstd paragraph in `decision.md` reports measured file sizes and timing on this machine and discusses refresh failure and staleness.
 
-The personal workload choice and learning assessment are documented in `decision.md` and `Reflections/ref06a.md`. No specific nearest-pod prediction, peer comment, or defence feedback is preserved. The intense `refresh.py` track and the S1/S2/S3 stretchers are optional; no `refresh.py` implementation is required here.
+My workload choice is documented in `decision.md` and `Reflections/ref06a.md`. The intense `refresh.py` track and the S1/S2/S3 stretchers are optional; no `refresh.py` implementation is required here.

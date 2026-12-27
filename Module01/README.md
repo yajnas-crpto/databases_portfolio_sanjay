@@ -12,6 +12,8 @@
 - [SQLite shell tour](./shell-tour.txt) and [shell power commands](./shell-power.md)
 - [Telemetry queries](./queries.sql), [saved query result](./result.json), and [Datasette notes](./datasette.md)
 - [LLM-assisted profiling](./llm-profiling.md)
+- [Story seed](./story-seed.md)
+- [SQL Island answers](./sql-island.md)
 - [Environment check script](../uv-check.py)
 
 The following is the actual output of `.\.venv\Scripts\python.exe uv-check.py` in this repository on 30 November 2026. It records the environment without installing or changing dependencies.
@@ -27,10 +29,14 @@ pydantic           2.14.0
 sqlalchemy         2.1.4
 ```
 
+## Links
+
+- [Course syllabus](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md) and [Module 1 page](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/modules/01-introduction-and-local-first.md)
+- Pod mates: [Sebastian](https://github.com/Emannual20/databases-portfolio/tree/main), [Jomarie](https://github.com/jmanuel08/database-jomportfolio/tree/main)
+
 ## Task Inspirations
 
-- **Inspiration 1:** I want to learn how to save simple data, like a machine's battery level, directly inside the machine itself instead of sending it to the internet.
-- **Inspiration 2:** I plan to explore building a local database to log print times, nozzle temperatures, and error codes for a 3D printer, storing the data directly on its control board.
+- I want to learn how to save simple data, like a machine's battery level, directly inside the machine itself instead of sending it to the internet.
 
 ## Task Personal Profile
 

@@ -37,5 +37,3 @@ My personal profile and expectations, you can find [here](Module01/README.md#tas
 - [Module 7: Final Project MachineX](Module07/README.md) ([team repository](https://github.com/Emannual20/Databases-Final-Project-Repository/tree/main), [project ticket](Module06b/project-ticket.md)),
   [Reflection 7](Reflections/ref07.md)
 
-## Miscellaneous
-

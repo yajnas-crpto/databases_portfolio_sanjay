@@ -14,3 +14,9 @@ I used basic `SELECT` statements to retrieve data, `FROM` to specify the table, 
 
 ### 4. What surprised you? What is still confusing?
 It was surprising how intuitive it feels to interact with a database through a story-driven game. Understanding how different tables connect together is still a bit tricky, but playing makes it much clearer. Additionally repeatitive sytax errors and strict distinction between upper case and lower case use made it slighty tricky in navigating the SQL language.
+
+### Screenshots
+
+![SQL Island in progress](./pictures/sql-island-trial.png)
+
+![SQL Island certificate](./pictures/sql-island-certificate.png)

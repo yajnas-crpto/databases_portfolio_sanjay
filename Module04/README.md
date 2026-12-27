@@ -18,3 +18,7 @@ This module covers deploying data integrity directly at the edge, where no serve
 * `task2-ingest.md`: Proof of idempotent edge ingestion using UPSERT.
 * `task3-triggers.md`: Proof of alarm and audit triggers firing.
 * `task4-and-5.md`: Access control comparisons and BEFORE vs AFTER trigger analysis.
+
+## Reflection
+
+[Reflection 4](../Reflections/ref04.md)

@@ -36,7 +36,6 @@
 | Do not rely on `ix_report_machine` for the full aggregation | Keep the index by default | The median was 98.508 ms with the index and 89.405 ms without it, so the index did not help this query. |
 | Refresh the snapshot in one transaction about every 30 s, and keep the old snapshot if validation fails | Update the report rows in place | Readers never see a half-replaced report, and a failed refresh leaves the last good copy in service. |
 
-### AI Verification and Self-Assessment
+### AI Verification
 
 - **Verification question:** *Do both designs return the same answer before I compare their speed?* `benchmark.py` checks that both dashboard queries return the same 350 rows, that `PRAGMA foreign_key_check` returns 0 rows and that `PRAGMA integrity_check` returns `ok` before any timing counts.
-- **Self-assessment:** I can identify `(job_id, part_no)` as the candidate key for the job-part relation and explain how the partial and transitive dependencies motivate the normalized design. The benchmark helped me compare its repeated dashboard reads and single-row updates with the reporting table's query speed, larger storage use, and wider update. I understand why the reporting table can help a read-heavy workload while adding maintenance cost. I would like more practice deciding when that trade-off is worthwhile for a real workload.

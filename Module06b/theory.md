@@ -25,7 +25,7 @@ In the common shorthand, **CP-oriented** behavior preserves the consistent view 
 
 ## Embedded versus client/server
 
-An embedded engine is linked into the application process and works on local files. This removes a network hop and a separately managed server, while placing file access and process-level responsibilities on the application host. A client/server database centralizes access for concurrent clients and server-side authorization, while adding network, credentials, service operations, and availability dependencies. The Module 6b server comparison remains a manual exercise until real course access and observations are available.
+An embedded engine is linked into the application process and works on local files. This removes a network hop and a separately managed server, while placing file access and process-level responsibilities on the application host. A client/server database centralizes access for concurrent clients and server-side authorization, while adding network, credentials, service operations, and availability dependencies. My own observations from the course server are in [server_comparison.md](./server_comparison.md).
 
 ## Why SQLite and DuckDB are different choices
 
@@ -41,7 +41,7 @@ A key-value store fits when the application primarily gets and sets whole values
 
 ## My interpretation
 
-The experiments strengthened my understanding that a database should be chosen for its access pattern: the JSON experiment showed how SQLite can validate and query optional metadata, while the key-value comparison showed the trade-off between exact-key reads, writes, and relational querying. The Module 6a results also helped me distinguish analytical scans from transactional operations. I still want more practical experience with concurrent access and server-based databases, as recorded in [`Reflections/ref06b.md`](../Reflections/ref06b.md).
+The experiments strengthened my understanding that a database should be chosen for its access pattern: the JSON experiment showed how SQLite can validate and query optional metadata, while the key-value comparison showed the trade-off between exact-key reads, writes, and relational querying. The Module 6a results also helped me distinguish analytical scans from transactional operations. I still want more practical experience with concurrent access and server-based databases.
 
 ### Summary
 
